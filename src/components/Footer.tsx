@@ -67,7 +67,7 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Columns */}
-        <div className="grid grid-cols-2 gap-10 border-b border-white/12 pb-14 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-10 border-b border-white/15 pb-14 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-2">
               <span className="flex h-8 w-8 items-center justify-center rounded-full border border-champagne/40 text-goldlight">

@@ -22,7 +22,7 @@ export const MobileBottomBar: React.FC<MobileBottomBarProps> = ({
   onOpenBag,
 }) => {
   return (
-    <nav className="pb-safe fixed inset-x-3 bottom-2 z-40 rounded-full border border-white/80 bg-white/88 px-2 pt-2 shadow-luxury-lg backdrop-blur-xl sm:hidden">
+    <nav className="pb-safe fixed inset-x-3 bottom-2 z-40 rounded-full border border-white/90 bg-white/90 px-2 pt-2 shadow-luxury-lg backdrop-blur-xl sm:hidden">
       <div className="grid grid-cols-5 items-center">
         <button
           onClick={() => {

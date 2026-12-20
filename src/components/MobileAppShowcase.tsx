@@ -508,8 +508,8 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
         <div
           className={`pointer-events-auto flex items-center justify-around rounded-full border px-2 py-2 shadow-luxury backdrop-blur-xl ${
             darkTheme
-              ? 'border-white/15 bg-midnight/85 text-mist'
-              : 'border-white/80 bg-white/88 text-iris'
+              ? 'border-white/15 bg-midnight/90 text-mist'
+              : 'border-white/90 bg-white/90 text-iris'
           }`}
         >
           {[

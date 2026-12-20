@@ -75,7 +75,7 @@ export const LookbookPress: React.FC<LookbookPressProps> = ({ products, onQuickV
                   className="h-full w-full rounded-[1.4rem] object-cover transition-transform duration-700 group-hover:scale-105"
                   style={{ objectPosition: item.objectPosition }}
                 />
-                <div className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-xl bg-white/82 px-3.5 py-2 text-left opacity-95 backdrop-blur-md transition-all group-hover:bg-white">
+                <div className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-xl bg-white/85 px-3.5 py-2 text-left opacity-95 backdrop-blur-md transition-all group-hover:bg-white">
                   <div className="min-w-0">
                     <p className="text-[9px] uppercase tracking-[0.2em] text-iris">
                       Plate 0{idx + 2}

@@ -112,7 +112,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <div className="absolute inset-x-3 bottom-3 z-10 flex translate-y-3 items-center gap-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
           <button
             onClick={() => onQuickView(product, selectedMetal)}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-white/92 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-plum shadow-md backdrop-blur-md transition-colors hover:bg-white"
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-white/95 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-plum shadow-md backdrop-blur-md transition-colors hover:bg-white"
           >
             <Eye size={13} />
             <span>Inspect</span>

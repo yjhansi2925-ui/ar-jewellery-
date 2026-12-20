@@ -488,7 +488,7 @@ export default function App() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 12 }}
-              className="fixed bottom-20 left-1/2 z-[90] flex -translate-x-1/2 items-center gap-2 rounded-full border border-champagne/40 bg-midnight/92 px-5 py-2.5 text-[11px] font-medium text-pearl shadow-luxury-lg backdrop-blur-xl sm:bottom-6"
+              className="fixed bottom-20 left-1/2 z-[90] flex -translate-x-1/2 items-center gap-2 rounded-full border border-champagne/40 bg-midnight/95 px-5 py-2.5 text-[11px] font-medium text-pearl shadow-luxury-lg backdrop-blur-xl sm:bottom-6"
             >
               <Check size={13} className="text-goldlight" />
               <span className="whitespace-nowrap">{toast}</span>

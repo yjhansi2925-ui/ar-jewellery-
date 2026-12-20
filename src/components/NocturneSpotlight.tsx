@@ -29,13 +29,13 @@ export const NocturneSpotlight: React.FC<NocturneSpotlightProps> = ({
     >
       {/* Dramatic amethyst glow */}
       <div className="pointer-events-none absolute -left-32 top-0 h-[520px] w-[520px] rounded-full bg-[#4F2591]/35 blur-[130px]" />
-      <div className="pointer-events-none absolute -right-24 bottom-0 h-[480px] w-[480px] rounded-full bg-champagne/18 blur-[130px]" />
+      <div className="pointer-events-none absolute -right-24 bottom-0 h-[480px] w-[480px] rounded-full bg-champagne/20 blur-[130px]" />
 
       <SparkleCanvas dark />
 
       <div className="relative z-10 mx-auto max-w-7xl">
         {/* Section Header */}
-        <div className="flex flex-col items-start justify-between gap-6 border-b border-white/12 pb-10 md:flex-row md:items-end">
+        <div className="flex flex-col items-start justify-between gap-6 border-b border-white/15 pb-10 md:flex-row md:items-end">
           <div>
             <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.32em] text-goldlight">
               <StarGlyph size={11} /> Nocturne High Jewellery
@@ -150,7 +150,7 @@ export const NocturneSpotlight: React.FC<NocturneSpotlightProps> = ({
             </AnimatePresence>
 
             {/* Interactive Piece Switcher */}
-            <div className="mt-12 grid grid-cols-3 gap-3 border-t border-white/12 pt-6">
+            <div className="mt-12 grid grid-cols-3 gap-3 border-t border-white/15 pt-6">
               {products.map((item, idx) => {
                 const isActive = idx === activeIndex;
                 return (
