@@ -57,6 +57,8 @@ export interface Product {
   sizes: string[];
   availableMetals: MetalFinish[];
   stockNote: string;
+  pinUrl?: string;
+  source?: 'flagship' | 'pinterest';
 }
 
 export interface BagItem {

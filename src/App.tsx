@@ -1,6 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight, Check, LayoutGrid, Rows3, Sparkles } from 'lucide-react';
 import { CATEGORIES, CURRENCY_RATES, PRODUCTS } from './data/catalogue';
 import type { BagItem, CategoryKey, CurrencyCode, MetalFinish, Product, ViewMode } from './types';
 import { SilkPreloader } from './components/SilkPreloader';
@@ -17,10 +17,13 @@ import {
   SearchOverlay,
   WishlistDrawer,
 } from './components/BagAndWishlistDrawers';
+import { PinterestImportModal } from './components/PinterestImportModal';
 import { MobileAppShowcase } from './components/MobileAppShowcase';
 import { MobileBottomBar } from './components/MobileBottomBar';
 import { Footer } from './components/Footer';
 import { StarGlyph } from './components/StarGlyph';
+
+const PINTEREST_STORAGE_KEY = 'ar-pinterest-jewellery-v1';
 
 const CATEGORY_TABS: { key: CategoryKey; label: string }[] = [
   { key: 'all', label: 'All Creations' },
@@ -42,6 +45,40 @@ export default function App() {
   const [bagItems, setBagItems] = useState<BagItem[]>([
     { productId: 'aurora-pear-necklace', metal: 'champagne', size: '18 in', quantity: 1 },
   ]);
+
+  const [pinterestPins, setPinterestPins] = useState<Product[]>(() => {
+    try {
+      const saved = window.localStorage.getItem(PINTEREST_STORAGE_KEY);
+      return saved ? (JSON.parse(saved) as Product[]) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [pinterestOpen, setPinterestOpen] = useState(false);
+  const [masonryMode, setMasonryMode] = useState(false);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(PINTEREST_STORAGE_KEY, JSON.stringify(pinterestPins));
+    } catch {
+      // ignore storage quota errors for large uploads
+    }
+  }, [pinterestPins]);
+
+  const allProducts = useMemo(
+    () => [...pinterestPins, ...PRODUCTS],
+    [pinterestPins]
+  );
+
+  const handleAddPinterestPins = (pins: Product[]) => {
+    setPinterestPins((prev) => [...pins, ...prev]);
+    if (pins[0]) setActiveCategory(pins[0].category);
+    showToast(
+      pins.length === 1
+        ? `Imported "${pins[0].name}" from Pinterest`
+        : `Imported ${pins.length} Pinterest jewellery pins`
+    );
+  };
 
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [quickViewMetal, setQuickViewMetal] = useState<MetalFinish | undefined>(undefined);
@@ -95,13 +132,13 @@ export default function App() {
   };
 
   const filteredProducts = useMemo(() => {
-    if (activeCategory === 'all') return PRODUCTS;
-    return PRODUCTS.filter((p) => p.category === activeCategory);
-  }, [activeCategory]);
+    if (activeCategory === 'all') return allProducts;
+    return allProducts.filter((p) => p.category === activeCategory);
+  }, [activeCategory, allProducts]);
 
   const darkSpotlightProducts = useMemo(
-    () => PRODUCTS.filter((p) => p.isDarkSpotlight),
-    []
+    () => allProducts.filter((p) => p.isDarkSpotlight),
+    [allProducts]
   );
 
   const navigateSection = (id: string) => {
@@ -154,7 +191,7 @@ export default function App() {
               transition={{ duration: 0.4 }}
             >
               <MobileAppShowcase
-                products={PRODUCTS}
+                products={allProducts}
                 currency={currency}
                 onChangeCurrency={(code) => {
                   setCurrency(code);
@@ -267,30 +304,76 @@ export default function App() {
                       );
                     })}
                   </div>
+
+                  {/* Subtle Pinterest Import & Masonry Layout Toggle */}
+                  <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                    <button
+                      onClick={() => setPinterestOpen(true)}
+                      className="glint-sweep inline-flex items-center gap-2 rounded-full border border-[#B82034]/25 bg-white/85 px-5 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#B82034] shadow-glass backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-[#B82034]/55 hover:bg-white"
+                    >
+                      <Sparkles size={12} />
+                      <span>
+                        Import from Pinterest
+                        {pinterestPins.length > 0 ? ` (${pinterestPins.length})` : ''}
+                      </span>
+                    </button>
+                    <button
+                      onClick={() => setMasonryMode((m) => !m)}
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] transition-colors ${
+                        masonryMode
+                          ? 'border-plum bg-plum text-pearl'
+                          : 'border-plum/15 bg-white/80 text-iris hover:text-plum'
+                      }`}
+                    >
+                      {masonryMode ? <LayoutGrid size={12} /> : <Rows3 size={12} />}
+                      <span>{masonryMode ? 'Classic Grid' : 'Pinterest Masonry'}</span>
+                    </button>
+                  </div>
                 </div>
 
-                <motion.div
-                  layout
-                  className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
-                >
-                  <AnimatePresence mode="popLayout">
+                {masonryMode ? (
+                  <div className="mt-12 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-4">
                     {filteredProducts.map((product, index) => (
-                      <ProductCard
-                        key={product.id}
-                        product={product}
-                        currency={currency}
-                        isWishlisted={wishlistIds.includes(product.id)}
-                        onToggleWishlist={toggleWishlist}
-                        onQuickView={(p, m) => {
-                          setQuickViewMetal(m);
-                          setQuickViewProduct(p);
-                        }}
-                        onAddToBag={(p, m) => addToBag(p, m)}
-                        index={index}
-                      />
+                      <div key={product.id} className="break-inside-avoid">
+                        <ProductCard
+                          product={product}
+                          currency={currency}
+                          isWishlisted={wishlistIds.includes(product.id)}
+                          onToggleWishlist={toggleWishlist}
+                          onQuickView={(p, m) => {
+                            setQuickViewMetal(m);
+                            setQuickViewProduct(p);
+                          }}
+                          onAddToBag={(p, m) => addToBag(p, m)}
+                          index={index}
+                        />
+                      </div>
                     ))}
-                  </AnimatePresence>
-                </motion.div>
+                  </div>
+                ) : (
+                  <motion.div
+                    layout
+                    className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+                  >
+                    <AnimatePresence mode="popLayout">
+                      {filteredProducts.map((product, index) => (
+                        <ProductCard
+                          key={product.id}
+                          product={product}
+                          currency={currency}
+                          isWishlisted={wishlistIds.includes(product.id)}
+                          onToggleWishlist={toggleWishlist}
+                          onQuickView={(p, m) => {
+                            setQuickViewMetal(m);
+                            setQuickViewProduct(p);
+                          }}
+                          onAddToBag={(p, m) => addToBag(p, m)}
+                          index={index}
+                        />
+                      ))}
+                    </AnimatePresence>
+                  </motion.div>
+                )}
               </section>
 
               {/* Curated Maison Pillars */}
@@ -470,7 +553,7 @@ export default function App() {
         <BagDrawer
           open={bagOpen}
           items={bagItems}
-          products={PRODUCTS}
+          products={allProducts}
           currency={currency}
           onClose={() => setBagOpen(false)}
           onUpdateQty={updateQty}
@@ -481,7 +564,7 @@ export default function App() {
         <WishlistDrawer
           open={wishlistOpen}
           wishlistIds={wishlistIds}
-          products={PRODUCTS}
+          products={allProducts}
           currency={currency}
           onClose={() => setWishlistOpen(false)}
           onToggleWishlist={toggleWishlist}
@@ -493,13 +576,28 @@ export default function App() {
 
         <SearchOverlay
           open={searchOpen}
-          products={PRODUCTS}
+          products={allProducts}
           currency={currency}
           onClose={() => setSearchOpen(false)}
           onQuickView={(p) => {
             setQuickViewMetal(undefined);
             setQuickViewProduct(p);
           }}
+        />
+
+        <PinterestImportModal
+          open={pinterestOpen}
+          onClose={() => setPinterestOpen(false)}
+          onAddProducts={handleAddPinterestPins}
+          onRemoveProduct={(id) => {
+            setPinterestPins((prev) => prev.filter((p) => p.id !== id));
+            showToast('Removed Pinterest pin');
+          }}
+          onClearAll={() => {
+            setPinterestPins([]);
+            showToast('Cleared imported Pinterest pins');
+          }}
+          importedPins={pinterestPins}
         />
 
         <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />

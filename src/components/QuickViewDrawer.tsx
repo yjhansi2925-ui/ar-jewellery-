@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Heart, ShieldCheck, ShoppingBag, Sparkles, X } from 'lucide-react';
+import { Check, ExternalLink, Heart, ShieldCheck, ShoppingBag, Sparkles, X } from 'lucide-react';
 import type { CurrencyCode, MetalFinish, Product } from '../types';
 import { formatPrice, METAL_META } from '../data/catalogue';
 
@@ -236,6 +236,17 @@ export const QuickViewDrawer: React.FC<QuickViewDrawerProps> = ({
                       <Check size={13} className="text-champagne" />
                       {product.stockNote}
                     </p>
+                    {product.pinUrl && (
+                      <a
+                        href={product.pinUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 pt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#B82034] hover:underline"
+                      >
+                        <ExternalLink size={12} />
+                        <span>View Original Pin on Pinterest</span>
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
