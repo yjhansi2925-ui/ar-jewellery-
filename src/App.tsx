@@ -23,12 +23,13 @@ import { Footer } from './components/Footer';
 import { StarGlyph } from './components/StarGlyph';
 
 const CATEGORY_TABS: { key: CategoryKey; label: string }[] = [
-  { key: 'all', label: 'All Creations' },
-  { key: 'rings', label: 'Rings' },
-  { key: 'necklaces', label: 'Necklaces' },
-  { key: 'earrings', label: 'Earrings' },
-  { key: 'bridal', label: 'Bridal' },
-  { key: 'high-jewellery', label: 'High Jewellery' },
+  { key: 'all', label: 'All 16 Creations' },
+  { key: 'rings', label: '1. Rings' },
+  { key: 'necklaces', label: '2. Necklaces' },
+  { key: 'earrings', label: '3. Earrings' },
+  { key: 'bracelets', label: '4. Bracelets' },
+  { key: 'bridal', label: '5. Bridal' },
+  { key: 'high-jewellery', label: '6. High Jewellery' },
 ];
 
 export default function App() {
@@ -181,8 +182,8 @@ export default function App() {
               {/* 1. Bespoke AR Opening Stage with Direct Category Portals */}
               <HeroSection
                 featuredRing={PRODUCTS[0]}
-                featuredNecklace={PRODUCTS[1]}
-                featuredEarrings={PRODUCTS[2]}
+                featuredNecklace={PRODUCTS[3]}
+                featuredEarrings={PRODUCTS[6]}
                 currency={currency}
                 onExplore={handleExploreCategory}
                 onOpenApp={() => {
@@ -202,8 +203,8 @@ export default function App() {
                     <div key={repeat} className="flex items-center gap-10">
                       {[
                         'AR · MAISON HAUTE JOAILLERIE',
-                        '01 RINGS · 02 NECKLACES · 03 EARRINGS',
-                        '18K RECYCLED CHAMPAGNE GOLD',
+                        '1. RINGS · 2. NECKLACES · 3. EARRINGS · 4. BRACELETS',
+                        '16 UNIQUE ONE-OF-A-KIND PIECES',
                         '20 GLOBAL CURRENCIES SUPPORTED',
                         'WEB & MOBILE BOUTIQUE EXPERIENCE',
                       ].map((phrase) => (
@@ -224,7 +225,7 @@ export default function App() {
               <section id="collections" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-20 md:px-8 md:py-24">
                 <div className="flex flex-col items-center text-center">
                   <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.32em] text-iris">
-                    <StarGlyph size={11} className="text-champagne" /> 01 · Explore Collection (No. 01 → 0{filteredProducts.length})
+                    <StarGlyph size={11} className="text-champagne" /> 01 · Explore Collection (No. 01 → {String(filteredProducts.length).padStart(2, '0')})
                   </p>
                   <h2 className="mt-2 font-serif text-4xl font-light italic text-plum sm:text-6xl">
                     {activeCategory === 'all' ? (
@@ -245,13 +246,13 @@ export default function App() {
 
                   {/* Spring Animated Category Filter Pills */}
                   <div className="no-scrollbar mt-8 flex max-w-full items-center gap-1.5 overflow-x-auto rounded-full border border-plum/10 bg-silk/80 p-1.5">
-                    {CATEGORY_TABS.map((tab, idx) => {
+                    {CATEGORY_TABS.map((tab) => {
                       const active = activeCategory === tab.key;
                       return (
                         <button
                           key={tab.key}
                           onClick={() => setActiveCategory(tab.key)}
-                          className={`relative shrink-0 rounded-full px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] transition-colors sm:px-5 ${
+                          className={`relative shrink-0 rounded-full px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors sm:px-5 ${
                             active ? 'text-pearl' : 'text-iris hover:text-plum'
                           }`}
                         >
@@ -262,9 +263,7 @@ export default function App() {
                               className="absolute inset-0 rounded-full bg-plum shadow-sm"
                             />
                           )}
-                          <span className="relative z-10">
-                            {idx === 0 ? tab.label : `0${idx} · ${tab.label}`}
-                          </span>
+                          <span className="relative z-10">{tab.label}</span>
                         </button>
                       );
                     })}
@@ -330,7 +329,7 @@ export default function App() {
                         />
                         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/75 via-midnight/10 to-transparent" />
                         <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-plum backdrop-blur-md">
-                          <span className="text-champagne">0{idx + 1}</span>
+                          <span className="text-champagne">#{cat.number}</span>
                           <span className="text-plum/25">·</span>
                           <span>{cat.count}</span>
                         </span>

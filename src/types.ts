@@ -3,6 +3,7 @@ export type CategoryKey =
   | 'rings'
   | 'necklaces'
   | 'earrings'
+  | 'bracelets'
   | 'bridal'
   | 'high-jewellery';
 

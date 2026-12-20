@@ -23,11 +23,12 @@ const PORTAL_CATEGORIES: {
   label: string;
   note: string;
 }[] = [
-  { key: 'rings', index: '01', label: 'Rings', note: 'Solitaires' },
-  { key: 'necklaces', index: '02', label: 'Necklaces', note: 'Halo Drops' },
-  { key: 'earrings', index: '03', label: 'Earrings', note: 'Pear Pairs' },
-  { key: 'bridal', index: '04', label: 'Bridal', note: 'Eternity Sets' },
-  { key: 'high-jewellery', index: '05', label: 'High Jewellery', note: 'Pearl Couture' },
+  { key: 'rings', index: '1', label: '1. Rings', note: '3 Pieces' },
+  { key: 'necklaces', index: '2', label: '2. Necklaces', note: '3 Pieces' },
+  { key: 'earrings', index: '3', label: '3. Earrings', note: '4 Pieces' },
+  { key: 'bracelets', index: '4', label: '4. Bracelets', note: '3 Pieces' },
+  { key: 'bridal', index: '5', label: '5. Bridal', note: 'Eternity' },
+  { key: 'high-jewellery', index: '6', label: '6. Couture', note: '2 Pieces' },
 ];
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
@@ -428,17 +429,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         transition={{ duration: 0.85, delay: 0.62, ease: [0.22, 1, 0.36, 1] }}
         className="silk-glass relative z-10 mx-auto mt-5 w-full max-w-5xl rounded-[1.75rem] p-2 sm:rounded-full"
       >
-        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-5 sm:gap-1">
+        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-6 sm:gap-1">
           {PORTAL_CATEGORIES.map((cat) => (
             <button
               key={cat.key}
               onClick={() => onExplore(cat.key)}
-              className="group flex items-center justify-between gap-2 rounded-2xl px-4 py-2.5 text-left transition-all duration-300 hover:bg-plum hover:text-pearl sm:flex-col sm:items-center sm:justify-center sm:gap-0.5 sm:rounded-full sm:py-2 sm:text-center"
+              className="group flex items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5 text-left transition-all duration-300 hover:bg-plum hover:text-pearl sm:flex-col sm:items-center sm:justify-center sm:gap-0.5 sm:rounded-full sm:py-2 sm:text-center"
             >
-              <span className="text-[9px] font-semibold uppercase tracking-[0.22em] text-champagne transition-colors group-hover:text-goldlight">
-                {cat.index} · {cat.note}
+              <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-champagne transition-colors group-hover:text-goldlight">
+                {cat.note}
               </span>
-              <span className="font-serif text-base font-medium italic text-plum transition-colors group-hover:text-pearl sm:text-[17px]">
+              <span className="font-serif text-[15px] font-medium italic text-plum transition-colors group-hover:text-pearl sm:text-[16px]">
                 {cat.label}
               </span>
             </button>

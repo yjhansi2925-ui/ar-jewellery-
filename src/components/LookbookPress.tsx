@@ -12,7 +12,7 @@ interface LookbookPressProps {
 
 export const LookbookPress: React.FC<LookbookPressProps> = ({ products, onQuickView }) => {
   const [pressIdx, setPressIdx] = useState(0);
-  const items = products.slice(0, 5);
+  const items = [products[0], products[3], products[6], products[10], products[14]].filter(Boolean);
 
   return (
     <section id="lookbook" className="silk-canvas relative overflow-hidden px-4 py-24 md:px-8 md:py-32">

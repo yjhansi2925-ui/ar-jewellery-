@@ -171,18 +171,25 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
 
               {/* Quick Categories Carousel */}
               <div className="no-scrollbar mt-5 flex gap-2 overflow-x-auto pb-1">
-                {['all', 'rings', 'necklaces', 'earrings', 'bridal'].map((cat) => (
+                {[
+                  { key: 'all', label: 'All (16)' },
+                  { key: 'rings', label: '1. Rings' },
+                  { key: 'necklaces', label: '2. Necklaces' },
+                  { key: 'earrings', label: '3. Earrings' },
+                  { key: 'bracelets', label: '4. Bracelets' },
+                  { key: 'bridal', label: '5. Bridal' },
+                ].map((cat) => (
                   <button
-                    key={cat}
+                    key={cat.key}
                     onClick={() => {
-                      setCategoryFilter(cat);
+                      setCategoryFilter(cat.key);
                       setScreen('collections');
                     }}
-                    className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors ${
-                      cat === 'all' ? 'border-plum bg-plum text-pearl' : cardSurface
+                    className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                      cat.key === 'all' ? 'border-plum bg-plum text-pearl' : cardSurface
                     }`}
                   >
-                    {cat}
+                    {cat.label}
                   </button>
                 ))}
               </div>
@@ -198,7 +205,7 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
                 </button>
               </div>
               <div className="mt-3 grid grid-cols-2 gap-3">
-                {products.slice(1, 5).map((p) => {
+                {[products[3], products[6], products[10], products[13]].map((p) => {
                   const saved = wishlistIds.includes(p.id);
                   return (
                     <div
@@ -249,15 +256,23 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
             >
               <h2 className="font-serif text-2xl italic">The Collection</h2>
               <div className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto pb-1">
-                {['all', 'rings', 'necklaces', 'earrings', 'bridal', 'high-jewellery'].map((cat) => (
+                {[
+                  { key: 'all', label: 'All' },
+                  { key: 'rings', label: '1. Rings' },
+                  { key: 'necklaces', label: '2. Necklaces' },
+                  { key: 'earrings', label: '3. Earrings' },
+                  { key: 'bracelets', label: '4. Bracelets' },
+                  { key: 'bridal', label: '5. Bridal' },
+                  { key: 'high-jewellery', label: '6. High' },
+                ].map((cat) => (
                   <button
-                    key={cat}
-                    onClick={() => setCategoryFilter(cat)}
-                    className={`shrink-0 rounded-full border px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] ${
-                      categoryFilter === cat ? 'border-plum bg-plum text-pearl' : cardSurface
+                    key={cat.key}
+                    onClick={() => setCategoryFilter(cat.key)}
+                    className={`shrink-0 rounded-full border px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] ${
+                      categoryFilter === cat.key ? 'border-plum bg-plum text-pearl' : cardSurface
                     }`}
                   >
-                    {cat === 'high-jewellery' ? 'High' : cat}
+                    {cat.label}
                   </button>
                 ))}
               </div>
@@ -275,7 +290,7 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
                     />
                     <div className="min-w-0 flex-1">
                       <p className={`text-[9px] font-semibold uppercase tracking-[0.18em] ${mutedText}`}>
-                        No. 0{idx + 1} · {p.collection}
+                        No. {String(idx + 1).padStart(2, '0')} · {p.collection}
                       </p>
                       <p className="truncate font-serif text-base italic">{p.name}</p>
                       <p className="text-[11px] font-medium text-champagne">
