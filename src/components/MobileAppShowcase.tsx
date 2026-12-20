@@ -172,12 +172,12 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
               {/* Quick Categories Carousel */}
               <div className="no-scrollbar mt-5 flex gap-2 overflow-x-auto pb-1">
                 {[
-                  { key: 'all', label: 'All (26)' },
-                  { key: 'rings', label: '1. Rings' },
-                  { key: 'necklaces', label: '2. Necklaces' },
-                  { key: 'earrings', label: '3. Earrings' },
-                  { key: 'bracelets', label: '4. Bracelets' },
-                  { key: 'bridal', label: '5. Bridal' },
+                  { key: 'all', label: 'All' },
+                  { key: 'rings', label: 'Rings' },
+                  { key: 'necklaces', label: 'Necklaces' },
+                  { key: 'earrings', label: 'Earrings' },
+                  { key: 'bracelets', label: 'Bracelets' },
+                  { key: 'bridal', label: 'Bridal' },
                 ].map((cat) => (
                   <button
                     key={cat.key}
@@ -258,12 +258,12 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
               <div className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto pb-1">
                 {[
                   { key: 'all', label: 'All' },
-                  { key: 'rings', label: '1. Rings' },
-                  { key: 'necklaces', label: '2. Necklaces' },
-                  { key: 'earrings', label: '3. Earrings' },
-                  { key: 'bracelets', label: '4. Bracelets' },
-                  { key: 'bridal', label: '5. Bridal' },
-                  { key: 'high-jewellery', label: '6. High' },
+                  { key: 'rings', label: 'Rings' },
+                  { key: 'necklaces', label: 'Necklaces' },
+                  { key: 'earrings', label: 'Earrings' },
+                  { key: 'bracelets', label: 'Bracelets' },
+                  { key: 'bridal', label: 'Bridal' },
+                  { key: 'high-jewellery', label: 'Couture' },
                 ].map((cat) => (
                   <button
                     key={cat.key}
@@ -277,7 +277,7 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
                 ))}
               </div>
               <div className="mt-4 space-y-3">
-                {filteredProducts.map((p, idx) => (
+                {filteredProducts.map((p) => (
                   <button
                     key={p.id}
                     onClick={() => openProduct(p)}
@@ -289,8 +289,8 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
                       className="h-16 w-16 shrink-0 rounded-xl object-cover"
                     />
                     <div className="min-w-0 flex-1">
-                      <p className={`text-[9px] font-semibold uppercase tracking-[0.18em] ${mutedText}`}>
-                        No. {String(idx + 1).padStart(2, '0')} · {p.collection}
+                      <p className={`text-[9px] font-semibold uppercase tracking-[0.16em] ${mutedText}`}>
+                        {p.collection}
                       </p>
                       <p className="truncate font-serif text-base italic">{p.name}</p>
                       <p className="text-[11px] font-medium text-champagne">
@@ -597,10 +597,10 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
           {/* Interactive Screen Jumpers */}
           <div className="mt-7 grid grid-cols-2 gap-2.5 sm:max-w-md">
             {[
-              { id: 'discover' as AppScreen, label: '01 · Discover Feed' },
-              { id: 'collections' as AppScreen, label: '02 · Collections' },
-              { id: 'product' as AppScreen, label: '03 · Product Story' },
-              { id: 'concierge' as AppScreen, label: '04 · Salon Concierge' },
+              { id: 'discover' as AppScreen, label: 'Discover Feed' },
+              { id: 'collections' as AppScreen, label: 'Collections' },
+              { id: 'product' as AppScreen, label: 'Product Story' },
+              { id: 'concierge' as AppScreen, label: 'Salon Concierge' },
             ].map((item) => (
               <button
                 key={item.id}

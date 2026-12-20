@@ -12,7 +12,7 @@ export const AtelierStory: React.FC = () => {
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-iris">
-                <StarGlyph size={11} className="text-champagne" /> 04 · Savoir-Faire
+                <StarGlyph size={11} className="text-champagne" /> Savoir-Faire
               </p>
               <h2 className="mt-3 font-serif text-4xl font-light italic leading-[1.05] text-plum sm:text-5xl">
                 Quiet Hands, <br />

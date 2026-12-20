@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, Check, Instagram, Mail, Smartphone } from 'lucide-react';
 import { StarGlyph } from './StarGlyph';
-import { ARWordmark } from './ARMonogram';
+import { ARHeroSculpture, ARWordmark } from './ARMonogram';
 
 interface FooterProps {
   onOpenApp: () => void;
@@ -137,11 +137,9 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
         </div>
 
-        {/* Monumental watermark */}
-        <div className="mt-10 select-none overflow-hidden text-center">
-          <p className="font-serif text-[clamp(5.5rem,20vw,16rem)] font-medium leading-[0.8] tracking-[0.28em] text-white/[0.06]">
-            A·R
-          </p>
+        {/* Monumental bespoke AR crest watermark */}
+        <div className="mt-10 flex select-none justify-center overflow-hidden opacity-15 brightness-0 invert">
+          <ARHeroSculpture className="h-auto w-[340px] sm:w-[460px]" />
         </div>
 
         <div className="mt-6 flex flex-col items-center justify-between gap-3 text-[10px] uppercase tracking-[0.22em] text-mist/50 sm:flex-row">

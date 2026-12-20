@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ar-pwa-v7';
+const CACHE_NAME = 'ar-pwa-v8';
 const ASSETS = ['./manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {

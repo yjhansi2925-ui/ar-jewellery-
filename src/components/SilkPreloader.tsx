@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ARMonogram } from './ARMonogram';
+import { ARHeroSculpture } from './ARMonogram';
 
 interface SilkPreloaderProps {
   onComplete: () => void;
@@ -12,8 +12,8 @@ export const SilkPreloader: React.FC<SilkPreloaderProps> = ({ onComplete }) => {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setVisible(false);
-      window.setTimeout(onComplete, 650);
-    }, 1550);
+      window.setTimeout(onComplete, 600);
+    }, 1450);
     return () => window.clearTimeout(timer);
   }, [onComplete]);
 
@@ -23,79 +23,40 @@ export const SilkPreloader: React.FC<SilkPreloaderProps> = ({ onComplete }) => {
         <motion.div
           key="silk-preloader"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } }}
+          exit={{ opacity: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }}
           onClick={() => {
             setVisible(false);
-            window.setTimeout(onComplete, 350);
+            window.setTimeout(onComplete, 300);
           }}
           className="fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center bg-midnight text-pearl"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="relative flex flex-col items-center"
           >
-            {/* Bespoke AR Monogram crest with orbital ring */}
-            <div className="relative mb-6 flex h-28 w-28 items-center justify-center">
-              <motion.svg
-                viewBox="0 0 120 120"
-                className="absolute inset-0 h-full w-full"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
-              >
-                <ellipse
-                  cx="60"
-                  cy="60"
-                  rx="54"
-                  ry="24"
-                  fill="none"
-                  stroke="rgba(201, 164, 108, 0.55)"
-                  strokeWidth="1"
-                  transform="rotate(-22 60 60)"
-                />
-                <ellipse
-                  cx="60"
-                  cy="60"
-                  rx="52"
-                  ry="20"
-                  fill="none"
-                  stroke="rgba(205, 184, 238, 0.3)"
-                  strokeWidth="0.75"
-                  transform="rotate(24 60 60)"
-                />
-              </motion.svg>
-              <motion.div
-                animate={{ scale: [0.9, 1.06, 1] }}
-                transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <ARMonogram size={68} strokeColor="#FAF8FD" accentColor="#EDD7B2" />
-              </motion.div>
+            <div className="relative flex h-32 w-64 items-center justify-center">
+              <div className="brightness-0 invert opacity-95">
+                <ARHeroSculpture className="h-auto w-60" />
+              </div>
             </div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="font-serif text-5xl font-medium tracking-[0.28em] text-champagne-gradient"
-            >
-              A·R
-            </motion.h1>
             <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.7 }}
-              transition={{ delay: 0.35, duration: 0.5 }}
-              className="mt-2 text-[10px] font-medium uppercase tracking-[0.38em] text-mist"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 0.78, y: 0 }}
+              transition={{ delay: 0.25, duration: 0.55 }}
+              className="mt-2 text-[10px] font-medium uppercase tracking-[0.42em] text-goldlight"
             >
               Maison de Haute Joaillerie
             </motion.p>
 
             {/* Hairline loading progress */}
-            <div className="mt-8 h-px w-40 overflow-hidden bg-white/15">
+            <div className="mt-7 h-px w-44 overflow-hidden bg-white/15">
               <motion.div
                 initial={{ x: '-100%' }}
                 animate={{ x: '0%' }}
-                transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
                 className="h-full w-full bg-gradient-to-r from-lavender via-champagne to-goldlight"
               />
             </div>

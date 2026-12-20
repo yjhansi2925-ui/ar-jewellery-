@@ -8,11 +8,12 @@ interface ARMonogramProps {
 }
 
 /**
- * Bespoke luxury "AR" monogram crest — an architectural serif A interlocked
- * seamlessly with a sweeping calligraphic R inside a delicate diamond halo.
+ * Bespoke luxury interlocked "AR" sculptural monogram crest.
+ * Uses refined high-fashion serif geometry, a shared champagne-gold crossbar,
+ * diamond crown star spark, and tilted orbital halo.
  */
 export const ARMonogram: React.FC<ARMonogramProps> = ({
-  size = 36,
+  size = 38,
   className = '',
   strokeColor = 'currentColor',
   accentColor = '#C9A46C',
@@ -20,59 +21,157 @@ export const ARMonogram: React.FC<ARMonogramProps> = ({
   <svg
     width={size}
     height={size}
-    viewBox="0 0 64 64"
+    viewBox="0 0 80 80"
     fill="none"
     className={className}
     aria-hidden="true"
   >
-    {/* Subtle outer diamond-cut ring */}
-    <circle cx="32" cy="32" r="29" stroke={accentColor} strokeWidth="0.9" strokeOpacity="0.65" />
+    {/* Subtle concentric hairline frame */}
+    <circle cx="40" cy="40" r="36" stroke={accentColor} strokeWidth="0.9" strokeOpacity="0.6" />
     <ellipse
-      cx="32"
-      cy="32"
-      rx="26"
-      ry="11"
+      cx="40"
+      cy="40"
+      rx="33"
+      ry="13"
       stroke={accentColor}
-      strokeWidth="0.65"
-      strokeOpacity="0.45"
-      transform="rotate(-24 32 32)"
+      strokeWidth="0.7"
+      strokeOpacity="0.42"
+      transform="rotate(-22 40 40)"
     />
 
-    {/* Sculptural A */}
+    {/* Sculpted serif feet */}
+    <path d="M13 58H21.5" stroke={strokeColor} strokeWidth="1.8" strokeLinecap="round" />
+    <path d="M35.5 58H43.5" stroke={strokeColor} strokeWidth="1.8" strokeLinecap="round" />
+    <path d="M58 58H66.5" stroke={strokeColor} strokeWidth="1.8" strokeLinecap="round" />
+
+    {/* Primary A stems (high-fashion thick/thin contrast) */}
+    <path d="M17.5 57.5L30.5 21L40 57.5" stroke={strokeColor} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M29.5 21L21 57.5" stroke={strokeColor} strokeWidth="0.9" strokeOpacity="0.45" />
+
+    {/* Continuous champagne-gold ribbon bar uniting A and R */}
     <path
-      d="M14.5 47L25.5 16L36.5 47"
+      d="M22.5 43.5H49.5"
+      stroke={accentColor}
+      strokeWidth="1.8"
+      strokeLinecap="round"
+    />
+
+    {/* Interlocked R bowl & sweeping leg */}
+    <path
+      d="M39.5 21H52.5C59 21 63 25.1 63 31.2C63 37.3 58.6 41.2 51.8 41.2H39.5"
       stroke={strokeColor}
-      strokeWidth="2.1"
+      strokeWidth="2.4"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
-    {/* Shared crossbar flowing smoothly into R */}
     <path
-      d="M19 35.5H39.5"
-      stroke={accentColor}
-      strokeWidth="1.5"
+      d="M49.5 41.2C54.5 46.8 58.2 52.2 62.5 57.5"
+      stroke={strokeColor}
+      strokeWidth="2.4"
       strokeLinecap="round"
     />
 
-    {/* Architectural R interlocked on the right stem */}
+    {/* Crown four-point diamond star above the A apex */}
     <path
-      d="M31.5 16H42C47.5 16 51 19.6 51 24.5C51 29.5 47.4 33.2 41.8 33.2H31.5"
-      stroke={strokeColor}
-      strokeWidth="2.1"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M39.5 33.2L50.5 47"
-      stroke={strokeColor}
-      strokeWidth="2.1"
-      strokeLinecap="round"
-    />
-
-    {/* Crown diamond spark above the A apex */}
-    <path
-      d="M25.5 7.5L26.9 11.1L30.5 12.5L26.9 13.9L25.5 17.5L24.1 13.9L20.5 12.5L24.1 11.1L25.5 7.5Z"
+      d="M30.5 9.5L32.1 13.9L36.5 15.5L32.1 17.1L30.5 21.5L28.9 17.1L24.5 15.5L28.9 13.9L30.5 9.5Z"
       fill={accentColor}
+    />
+    {/* Tiny secondary glint */}
+    <circle cx="63.5" cy="18.5" r="1.4" fill={accentColor} opacity="0.8" />
+  </svg>
+);
+
+/**
+ * Large architectural AR sculptural artwork used on the opening hero stage,
+ * replacing plain text watermarks/titles like "A.R" with pure custom geometry.
+ */
+export const ARHeroSculpture: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <svg
+    viewBox="0 0 420 180"
+    fill="none"
+    className={className}
+    aria-label="AR Haute Joaillerie Monogram"
+  >
+    <defs>
+      <linearGradient id="arPlumGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#1E0B38" />
+        <stop offset="50%" stopColor="#45207B" />
+        <stop offset="100%" stopColor="#1A0832" />
+      </linearGradient>
+      <linearGradient id="arGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stopColor="#C9A46C" stopOpacity="0.2" />
+        <stop offset="50%" stopColor="#DFC08E" />
+        <stop offset="100%" stopColor="#C9A46C" stopOpacity="0.2" />
+      </linearGradient>
+    </defs>
+
+    {/* Sweeping gilded orbital ribbon across the interlocked AR */}
+    <ellipse
+      cx="210"
+      cy="96"
+      rx="184"
+      ry="44"
+      stroke="url(#arGoldGrad)"
+      strokeWidth="1.5"
+      transform="rotate(-8 210 96)"
+    />
+    <ellipse
+      cx="210"
+      cy="96"
+      rx="168"
+      ry="36"
+      stroke="#2D1154"
+      strokeWidth="0.7"
+      strokeOpacity="0.22"
+      strokeDasharray="4 6"
+      transform="rotate(6 210 96)"
+    />
+
+    {/* Sculptural serif A */}
+    <path
+      d="M116 146L164 34L202 146"
+      stroke="url(#arPlumGrad)"
+      strokeWidth="5.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path d="M104 146H130" stroke="url(#arPlumGrad)" strokeWidth="2.6" strokeLinecap="round" />
+    <path d="M190 146H214" stroke="url(#arPlumGrad)" strokeWidth="2.6" strokeLinecap="round" />
+
+    {/* Champagne ribbon crossbar linking A cleanly through R */}
+    <path
+      d="M133 108H246"
+      stroke="url(#arGoldGrad)"
+      strokeWidth="3.2"
+      strokeLinecap="round"
+    />
+
+    {/* Interlocked serif R */}
+    <path
+      d="M202 34H252C279 34 295 49 295 70C295 92 278 106 249 106H202"
+      stroke="url(#arPlumGrad)"
+      strokeWidth="5.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M244 106C264 121 280 134 298 146"
+      stroke="url(#arPlumGrad)"
+      strokeWidth="5.5"
+      strokeLinecap="round"
+    />
+    <path d="M286 146H312" stroke="url(#arPlumGrad)" strokeWidth="2.6" strokeLinecap="round" />
+
+    {/* Crown diamond star above apex */}
+    <path
+      d="M164 10L168 21L179 25L168 29L164 40L160 29L149 25L160 21L164 10Z"
+      fill="#C9A46C"
+    />
+    {/* Accent sparkle on R shoulder */}
+    <path
+      d="M308 32L310.5 38.5L317 41L310.5 43.5L308 50L305.5 43.5L299 41L305.5 38.5L308 32Z"
+      fill="#2D1154"
+      opacity="0.7"
     />
   </svg>
 );
@@ -82,13 +181,7 @@ export const ARWordmark: React.FC<{
   size?: 'sm' | 'md' | 'lg';
   dark?: boolean;
 }> = ({ className = '', size = 'md', dark = false }) => {
-  const monogramSize = size === 'lg' ? 54 : size === 'sm' ? 28 : 34;
-  const textSize =
-    size === 'lg'
-      ? 'text-4xl sm:text-5xl tracking-[0.22em]'
-      : size === 'sm'
-      ? 'text-lg tracking-[0.2em]'
-      : 'text-xl tracking-[0.24em]';
+  const monogramSize = size === 'lg' ? 54 : size === 'sm' ? 30 : 38;
 
   return (
     <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
@@ -97,24 +190,24 @@ export const ARWordmark: React.FC<{
         strokeColor={dark ? '#FAF8FD' : '#1E0B38'}
         accentColor={dark ? '#EDD7B2' : '#C9A46C'}
       />
-      <span className="flex flex-col leading-none">
-        <span
-          className={`font-serif font-medium ${textSize} ${
-            dark ? 'text-champagne-gradient' : 'text-plum'
-          }`}
-        >
-          AR
-        </span>
-        {size !== 'sm' && (
+      {size !== 'sm' && (
+        <span className="flex flex-col leading-none">
           <span
-            className={`mt-0.5 text-[7px] font-semibold uppercase tracking-[0.34em] ${
-              dark ? 'text-lavender/80' : 'text-iris'
+            className={`font-serif text-[13px] font-semibold uppercase tracking-[0.34em] ${
+              dark ? 'text-champagne-gradient' : 'text-plum'
             }`}
           >
-            Maison Joaillerie
+            Atelier
           </span>
-        )}
-      </span>
+          <span
+            className={`mt-1 text-[7.5px] font-medium uppercase tracking-[0.38em] ${
+              dark ? 'text-lavender/75' : 'text-iris'
+            }`}
+          >
+            Haute Joaillerie
+          </span>
+        </span>
+      )}
     </span>
   );
 };

@@ -1,8 +1,7 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { ArrowUpRight, Check, Infinity as InfinityIcon, Plus, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { CATEGORIES, CURRENCY_RATES, PRODUCTS } from './data/catalogue';
-import { generateVaultBatch } from './data/vaultGenerator';
 import type { BagItem, CategoryKey, CurrencyCode, MetalFinish, Product, ViewMode } from './types';
 import { SilkPreloader } from './components/SilkPreloader';
 import { Navbar } from './components/Navbar';
@@ -18,22 +17,19 @@ import {
   SearchOverlay,
   WishlistDrawer,
 } from './components/BagAndWishlistDrawers';
-import { AddJewelleryModal } from './components/AddJewelleryModal';
 import { MobileAppShowcase } from './components/MobileAppShowcase';
 import { MobileBottomBar } from './components/MobileBottomBar';
 import { Footer } from './components/Footer';
 import { StarGlyph } from './components/StarGlyph';
 
-const CUSTOM_STORAGE_KEY = 'ar-custom-jewellery-v1';
-
 const CATEGORY_TABS: { key: CategoryKey; label: string }[] = [
   { key: 'all', label: 'All Creations' },
-  { key: 'rings', label: '1. Rings' },
-  { key: 'necklaces', label: '2. Necklaces' },
-  { key: 'earrings', label: '3. Earrings' },
-  { key: 'bracelets', label: '4. Bracelets' },
-  { key: 'bridal', label: '5. Bridal' },
-  { key: 'high-jewellery', label: '6. High Jewellery' },
+  { key: 'rings', label: 'Rings' },
+  { key: 'necklaces', label: 'Necklaces' },
+  { key: 'earrings', label: 'Earrings' },
+  { key: 'bracelets', label: 'Bracelets' },
+  { key: 'bridal', label: 'Bridal' },
+  { key: 'high-jewellery', label: 'High Jewellery' },
 ];
 
 export default function App() {
@@ -46,67 +42,6 @@ export default function App() {
   const [bagItems, setBagItems] = useState<BagItem[]>([
     { productId: 'aurora-pear-necklace', metal: 'champagne', size: '18 in', quantity: 1 },
   ]);
-
-  const [customProducts, setCustomProducts] = useState<Product[]>(() => {
-    try {
-      const saved = window.localStorage.getItem(CUSTOM_STORAGE_KEY);
-      return saved ? (JSON.parse(saved) as Product[]) : [];
-    } catch {
-      return [];
-    }
-  });
-  const [vaultProducts, setVaultProducts] = useState<Product[]>([]);
-  const [infiniteMode, setInfiniteMode] = useState(false);
-  const [addModalOpen, setAddModalOpen] = useState(false);
-  const sentinelRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(customProducts));
-    } catch {
-      // ignore storage quota errors for large uploads
-    }
-  }, [customProducts]);
-
-  const allProducts = useMemo(
-    () => [...customProducts, ...PRODUCTS, ...vaultProducts],
-    [customProducts, vaultProducts]
-  );
-
-  const loadMoreVault = (count = 8) => {
-    setVaultProducts((prev) => {
-      const startIndex = PRODUCTS.length + prev.length;
-      const batch = generateVaultBatch(startIndex, count, activeCategory);
-      return [...prev, ...batch];
-    });
-    showToast(`+${count} new AR Vault creations unlocked (Total: ${allProducts.length + count})`);
-  };
-
-  useEffect(() => {
-    if (!infiniteMode || viewMode !== 'web') return;
-    const node = sentinelRef.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setVaultProducts((prev) => {
-            const startIndex = PRODUCTS.length + prev.length;
-            return [...prev, ...generateVaultBatch(startIndex, 8, activeCategory)];
-          });
-        }
-      },
-      { rootMargin: '260px' }
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [infiniteMode, viewMode, activeCategory]);
-
-  const handleAddCustomProduct = (product: Product) => {
-    setCustomProducts((prev) => [product, ...prev]);
-    setActiveCategory(product.category);
-    showToast(`Added "${product.name}" to your live AR catalogue!`);
-    window.setTimeout(() => navigateSection('collections'), 120);
-  };
 
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [quickViewMetal, setQuickViewMetal] = useState<MetalFinish | undefined>(undefined);
@@ -160,13 +95,13 @@ export default function App() {
   };
 
   const filteredProducts = useMemo(() => {
-    if (activeCategory === 'all') return allProducts;
-    return allProducts.filter((p) => p.category === activeCategory);
-  }, [activeCategory, allProducts]);
+    if (activeCategory === 'all') return PRODUCTS;
+    return PRODUCTS.filter((p) => p.category === activeCategory);
+  }, [activeCategory]);
 
   const darkSpotlightProducts = useMemo(
-    () => allProducts.filter((p) => p.isDarkSpotlight),
-    [allProducts]
+    () => PRODUCTS.filter((p) => p.isDarkSpotlight),
+    []
   );
 
   const navigateSection = (id: string) => {
@@ -219,7 +154,7 @@ export default function App() {
               transition={{ duration: 0.4 }}
             >
               <MobileAppShowcase
-                products={allProducts}
+                products={PRODUCTS}
                 currency={currency}
                 onChangeCurrency={(code) => {
                   setCurrency(code);
@@ -244,7 +179,7 @@ export default function App() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
             >
-              {/* 1. Bespoke AR Opening Stage with Direct Category Portals */}
+              {/* Sculptural AR Opening Stage */}
               <HeroSection
                 featuredRing={PRODUCTS[0]}
                 featuredNecklace={PRODUCTS[4]}
@@ -261,17 +196,17 @@ export default function App() {
                 }}
               />
 
-              {/* 2. Luxury Ticker Ribbon */}
+              {/* Luxury Editorial Ribbon */}
               <div className="relative overflow-hidden border-y border-plum/10 bg-midnight py-3.5 text-goldlight">
                 <div className="flex w-max animate-marquee items-center gap-10 whitespace-nowrap">
                   {[...Array(2)].map((_, repeat) => (
                     <div key={repeat} className="flex items-center gap-10">
                       {[
-                        'AR · MAISON HAUTE JOAILLERIE',
-                        '1. RINGS · 2. NECKLACES · 3. EARRINGS · 4. BRACELETS',
-                        '26 UNIQUE ONE-OF-A-KIND PIECES',
-                        '20 GLOBAL CURRENCIES SUPPORTED',
-                        'WEB & MOBILE BOUTIQUE EXPERIENCE',
+                        'PARIS · GENEVA · JAIPUR',
+                        'ETHICALLY SOURCED GIA DIAMONDS',
+                        '18K RECYCLED CHAMPAGNE GOLD',
+                        'HAND-SET IN LAVENDER SILK',
+                        'GLOBAL MULTI-CURRENCY BOUTIQUE',
                       ].map((phrase) => (
                         <span
                           key={`${repeat}-${phrase}`}
@@ -286,11 +221,11 @@ export default function App() {
                 </div>
               </div>
 
-              {/* 3. FIRST DESTINATION — Ordered Explore Collection (No. 01 → 08) */}
+              {/* Explore Collection */}
               <section id="collections" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-20 md:px-8 md:py-24">
                 <div className="flex flex-col items-center text-center">
                   <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.32em] text-iris">
-                    <StarGlyph size={11} className="text-champagne" /> 01 · Explore Collection (No. 01 → {String(filteredProducts.length).padStart(2, '0')} · ∞ Vault)
+                    <StarGlyph size={11} className="text-champagne" /> Signature Collection
                   </p>
                   <h2 className="mt-2 font-serif text-4xl font-light italic text-plum sm:text-6xl">
                     {activeCategory === 'all' ? (
@@ -299,52 +234,16 @@ export default function App() {
                       </>
                     ) : (
                       <>
-                        Explore <span className="text-royal">{activeCategoryLabel}</span>
+                        Fine <span className="text-royal">{activeCategoryLabel}</span>
                       </>
                     )}
                   </h2>
-                  <p className="mt-2 max-w-lg text-xs font-light text-iris sm:text-sm">
-                    {activeCategory === 'all'
-                      ? `${allProducts.length} pieces loaded — unlock unlimited AR Vault creations or add your own custom jewellery anytime.`
-                      : `Viewing ${filteredProducts.length} creation${filteredProducts.length === 1 ? '' : 's'} in ${activeCategoryLabel}. Load more unlimited editions or upload your own.`}
+                  <p className="mt-2 max-w-md text-xs font-light text-iris sm:text-sm">
+                    Hover to experience delicate specular light, switch precious metals live, or
+                    inspect every facet in our velvet loupe view.
                   </p>
 
-                  {/* Unlimited Vault + Custom Upload Quick Actions */}
-                  <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-                    <button
-                      onClick={() => setAddModalOpen(true)}
-                      className="glint-sweep inline-flex items-center gap-2 rounded-full bg-plum px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-pearl shadow-glass transition-transform hover:-translate-y-0.5 hover:bg-royal"
-                    >
-                      <Plus size={13} className="text-goldlight" />
-                      <span>Add Custom Jewellery</span>
-                    </button>
-                    <button
-                      onClick={() => loadMoreVault(8)}
-                      className="inline-flex items-center gap-2 rounded-full border border-champagne/60 bg-goldlight/25 px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-royal transition-colors hover:bg-goldlight/45"
-                    >
-                      <Sparkles size={13} />
-                      <span>Unlock +8 More</span>
-                    </button>
-                    <button
-                      onClick={() => {
-                        setInfiniteMode((v) => {
-                          const next = !v;
-                          showToast(next ? 'Infinite Vault Scroll enabled (∞)' : 'Infinite Vault Scroll paused');
-                          return next;
-                        });
-                      }}
-                      className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] transition-colors ${
-                        infiniteMode
-                          ? 'border-royal bg-royal text-pearl'
-                          : 'border-plum/15 bg-white/80 text-plum hover:border-champagne'
-                      }`}
-                    >
-                      <InfinityIcon size={13} />
-                      <span>{infiniteMode ? 'Auto-Load ∞ On' : 'Infinite Scroll ∞'}</span>
-                    </button>
-                  </div>
-
-                  {/* Spring Animated Category Filter Pills */}
+                  {/* Clean Spring Filter Pills */}
                   <div className="no-scrollbar mt-8 flex max-w-full items-center gap-1.5 overflow-x-auto rounded-full border border-plum/10 bg-silk/80 p-1.5">
                     {CATEGORY_TABS.map((tab) => {
                       const active = activeCategory === tab.key;
@@ -352,7 +251,7 @@ export default function App() {
                         <button
                           key={tab.key}
                           onClick={() => setActiveCategory(tab.key)}
-                          className={`relative shrink-0 rounded-full px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors sm:px-5 ${
+                          className={`relative shrink-0 rounded-full px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] transition-colors sm:px-5 ${
                             active ? 'text-pearl' : 'text-iris hover:text-plum'
                           }`}
                         >
@@ -363,9 +262,7 @@ export default function App() {
                               className="absolute inset-0 rounded-full bg-plum shadow-sm"
                             />
                           )}
-                          <span className="relative z-10">
-                            {tab.label} ({tab.key === 'all' ? allProducts.length : allProducts.filter((p) => p.category === tab.key).length})
-                          </span>
+                          <span className="relative z-10">{tab.label}</span>
                         </button>
                       );
                     })}
@@ -394,45 +291,22 @@ export default function App() {
                     ))}
                   </AnimatePresence>
                 </motion.div>
-
-                {/* Unlimited Vault Load More & Infinite Scroll Sentinel */}
-                <div ref={sentinelRef} className="mt-12 flex flex-col items-center gap-3 text-center">
-                  <div className="flex flex-wrap items-center justify-center gap-3">
-                    <button
-                      onClick={() => loadMoreVault(8)}
-                      className="glint-sweep inline-flex items-center gap-2.5 rounded-full bg-plum px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-pearl shadow-luxury transition-transform hover:-translate-y-0.5 hover:bg-royal"
-                    >
-                      <InfinityIcon size={15} className="text-goldlight" />
-                      <span>Load +8 Unlimited Jewellery</span>
-                    </button>
-                    <button
-                      onClick={() => setAddModalOpen(true)}
-                      className="inline-flex items-center gap-2 rounded-full border border-plum/20 bg-white/85 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-plum transition-colors hover:border-champagne hover:bg-white"
-                    >
-                      <Plus size={14} />
-                      <span>Upload Your Own Piece</span>
-                    </button>
-                  </div>
-                  <p className="text-[11px] font-light text-iris">
-                    Showing <strong className="font-semibold text-plum">{filteredProducts.length}</strong> pieces
-                    {infiniteMode ? ' · Auto-loading new Vault creations as you scroll (∞)' : ' · Tap “Load +8” for endless new Vault editions'}
-                  </p>
-                </div>
               </section>
 
-              {/* 4. Curated Maison Pillars */}
+              {/* Curated Maison Pillars */}
               <section className="mx-auto max-w-7xl px-4 pb-24 pt-6 md:px-8">
                 <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
                   <div>
                     <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-iris">
-                      <StarGlyph size={11} className="text-champagne" /> 02 · The Maison Pillars
+                      <StarGlyph size={11} className="text-champagne" /> The Maison Pillars
                     </p>
                     <h2 className="mt-2 font-serif text-4xl font-light italic text-plum sm:text-5xl">
                       Sculpted by <span className="text-royal">Silhouette</span>
                     </h2>
                   </div>
                   <p className="max-w-sm text-xs font-light leading-relaxed text-iris sm:text-sm">
-                    Select any universe to jump straight back to its ordered collection above.
+                    Select any universe to explore handcrafted solitaires, drops, and heirloom
+                    bracelets tailored to your moment.
                   </p>
                 </div>
 
@@ -454,10 +328,8 @@ export default function App() {
                           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/75 via-midnight/10 to-transparent" />
-                        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-plum backdrop-blur-md">
-                          <span className="text-champagne">#{cat.number}</span>
-                          <span className="text-plum/25">·</span>
-                          <span>{cat.count}</span>
+                        <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-plum backdrop-blur-md">
+                          {cat.count}
                         </span>
                         <div className="absolute inset-x-4 bottom-4 flex items-end justify-between text-pearl">
                           <div>
@@ -476,7 +348,7 @@ export default function App() {
                 </div>
               </section>
 
-              {/* 5. Dramatic Midnight Amethyst Spotlight */}
+              {/* Dramatic Midnight Amethyst Spotlight */}
               <NocturneSpotlight
                 products={darkSpotlightProducts}
                 currency={currency}
@@ -487,16 +359,16 @@ export default function App() {
                 onBookViewing={() => setBookingOpen(true)}
               />
 
-              {/* 6. Maison Savoir-Faire Sticky Storytelling */}
+              {/* Maison Savoir-Faire Sticky Storytelling */}
               <AtelierStory />
 
-              {/* 7. Interactive Mobile App Teaser Band */}
+              {/* Interactive Mobile App Teaser Band */}
               <section className="mx-auto max-w-7xl px-4 pb-10 md:px-8">
                 <div className="silk-glass relative overflow-hidden rounded-[2.4rem] p-8 md:p-14">
                   <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
                     <div className="md:col-span-7">
                       <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-champagne">
-                        <StarGlyph size={11} /> 05 · Seamless Web & App
+                        <StarGlyph size={11} /> Seamless Web & App
                       </p>
                       <h2 className="mt-2 font-serif text-4xl font-light italic leading-tight text-plum sm:text-5xl">
                         Carry the Maison <br />
@@ -546,7 +418,7 @@ export default function App() {
                 </div>
               </section>
 
-              {/* 8. Lookbook & Press */}
+              {/* Lookbook & Press */}
               <LookbookPress
                 products={PRODUCTS}
                 onQuickView={(p) => {
@@ -598,7 +470,7 @@ export default function App() {
         <BagDrawer
           open={bagOpen}
           items={bagItems}
-          products={allProducts}
+          products={PRODUCTS}
           currency={currency}
           onClose={() => setBagOpen(false)}
           onUpdateQty={updateQty}
@@ -609,7 +481,7 @@ export default function App() {
         <WishlistDrawer
           open={wishlistOpen}
           wishlistIds={wishlistIds}
-          products={allProducts}
+          products={PRODUCTS}
           currency={currency}
           onClose={() => setWishlistOpen(false)}
           onToggleWishlist={toggleWishlist}
@@ -621,20 +493,13 @@ export default function App() {
 
         <SearchOverlay
           open={searchOpen}
-          products={allProducts}
+          products={PRODUCTS}
           currency={currency}
           onClose={() => setSearchOpen(false)}
           onQuickView={(p) => {
             setQuickViewMetal(undefined);
             setQuickViewProduct(p);
           }}
-        />
-
-        <AddJewelleryModal
-          open={addModalOpen}
-          onClose={() => setAddModalOpen(false)}
-          onAddProduct={handleAddCustomProduct}
-          nextNumber={allProducts.length + 1}
         />
 
         <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />

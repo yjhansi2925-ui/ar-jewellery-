@@ -38,7 +38,7 @@ export const NocturneSpotlight: React.FC<NocturneSpotlightProps> = ({
         <div className="flex flex-col items-start justify-between gap-6 border-b border-white/15 pb-10 md:flex-row md:items-end">
           <div>
             <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.32em] text-goldlight">
-              <StarGlyph size={11} /> 03 · Nocturne High Jewellery
+              <StarGlyph size={11} /> Nocturne High Jewellery
             </p>
             <h2 className="mt-3 font-serif text-4xl font-light italic leading-[1.02] text-pearl sm:text-6xl">
               After Midnight, <span className="text-champagne-gradient">Pure Brilliance</span>
