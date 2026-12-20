@@ -1,4 +1,4 @@
-const CACHE_NAME = 'calysse-pwa-v2';
+const CACHE_NAME = 'ar-pwa-v3';
 const ASSETS = ['./manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {

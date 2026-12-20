@@ -215,7 +215,7 @@ export default function App() {
                 <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
                   <div>
                     <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-iris">
-                      <StarGlyph size={11} className="text-champagne" /> The Maison Pillars
+                      <StarGlyph size={11} className="text-champagne" /> 01 · The Maison Pillars
                     </p>
                     <h2 className="mt-2 font-serif text-4xl font-light italic text-plum sm:text-5xl">
                       Sculpted by <span className="text-royal">Silhouette</span>
@@ -248,8 +248,10 @@ export default function App() {
                           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/75 via-midnight/10 to-transparent" />
-                        <span className="absolute left-3 top-3 rounded-full bg-white/85 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-plum backdrop-blur-md">
-                          {cat.count}
+                        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-plum backdrop-blur-md">
+                          <span className="text-champagne">0{idx + 1}</span>
+                          <span className="text-plum/25">·</span>
+                          <span>{cat.count}</span>
                         </span>
                         <div className="absolute inset-x-4 bottom-4 flex items-end justify-between text-pearl">
                           <div>
@@ -272,7 +274,7 @@ export default function App() {
               <section id="collections" className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-24">
                 <div className="flex flex-col items-center text-center">
                   <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.32em] text-iris">
-                    <StarGlyph size={11} className="text-champagne" /> Signature Showcase
+                    <StarGlyph size={11} className="text-champagne" /> 02 · Ordered Collection (No. 01 → 0{filteredProducts.length})
                   </p>
                   <h2 className="mt-2 font-serif text-4xl font-light italic text-plum sm:text-6xl">
                     Luminous <span className="text-royal">Creations</span>
@@ -352,7 +354,7 @@ export default function App() {
                   <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
                     <div className="md:col-span-7">
                       <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-champagne">
-                        <StarGlyph size={11} /> Seamless Web & App
+                        <StarGlyph size={11} /> 05 · Seamless Web & App
                       </p>
                       <h2 className="mt-2 font-serif text-4xl font-light italic leading-tight text-plum sm:text-5xl">
                         Carry the Maison <br />
@@ -386,12 +388,12 @@ export default function App() {
                         <div className="relative h-full w-full overflow-hidden rounded-[1.8rem] bg-pearl">
                           <img
                             src={PRODUCTS[0].image}
-                            alt="Calysse mobile app preview"
+                            alt="AR mobile app preview"
                             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                           />
                           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-midnight/85 via-midnight/35 to-transparent p-3.5 text-left text-pearl">
                             <p className="text-[8px] uppercase tracking-[0.24em] text-goldlight">
-                              Calysse App
+                              AR Maison App
                             </p>
                             <p className="font-serif text-lg italic">Tap to Preview</p>
                           </div>

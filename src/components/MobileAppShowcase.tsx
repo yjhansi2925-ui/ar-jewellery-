@@ -17,8 +17,8 @@ import {
 } from 'lucide-react';
 import type { AppScreen, BagItem, CurrencyCode, MetalFinish, Product } from '../types';
 import { formatPrice, METAL_META } from '../data/catalogue';
-import { StarGlyph } from './StarGlyph';
 import { CurrencySelector } from './CurrencySelector';
+import { ARWordmark } from './ARMonogram';
 
 interface MobileAppShowcaseProps {
   products: Product[];
@@ -98,12 +98,7 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
             <ArrowLeft size={14} />
           </button>
         ) : (
-          <div className="flex items-center gap-1.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-plum text-goldlight">
-              <StarGlyph size={12} />
-            </span>
-            <span className="font-serif text-xl italic tracking-[0.06em]">Calysse</span>
-          </div>
+          <ARWordmark size="sm" dark={darkTheme} />
         )}
 
         <div className="flex items-center gap-2">
@@ -267,7 +262,7 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
                 ))}
               </div>
               <div className="mt-4 space-y-3">
-                {filteredProducts.map((p) => (
+                {filteredProducts.map((p, idx) => (
                   <button
                     key={p.id}
                     onClick={() => openProduct(p)}
@@ -279,8 +274,8 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
                       className="h-16 w-16 shrink-0 rounded-xl object-cover"
                     />
                     <div className="min-w-0 flex-1">
-                      <p className={`text-[9px] uppercase tracking-[0.16em] ${mutedText}`}>
-                        {p.collection}
+                      <p className={`text-[9px] font-semibold uppercase tracking-[0.18em] ${mutedText}`}>
+                        No. 0{idx + 1} · {p.collection}
                       </p>
                       <p className="truncate font-serif text-base italic">{p.name}</p>
                       <p className="text-[11px] font-medium text-champagne">
@@ -545,7 +540,7 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
       <div className="fixed inset-0 z-[60] flex flex-col bg-midnight">
         <div className="flex items-center justify-between px-4 py-2 text-pearl">
           <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-goldlight">
-            Calysse App — Fullscreen Mode
+            AR App — Fullscreen Mode
           </span>
           <button
             onClick={() => setFullscreen(false)}
@@ -649,7 +644,7 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
                 className="mt-4 max-w-md rounded-2xl border border-champagne/40 bg-white/80 p-3 text-xs text-iris backdrop-blur-md"
               >
                 Open the live deployed URL on iOS Safari or Android Chrome and tap{' '}
-                <strong className="text-plum">Add to Home Screen</strong>—Calysse ships with a full
+                <strong className="text-plum">Add to Home Screen</strong>—AR ships with a full
                 web manifest & offline service worker.
               </motion.p>
             )}

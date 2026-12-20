@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Heart, Search, ShoppingBag, Smartphone, Globe } from 'lucide-react';
 import type { CurrencyCode, ViewMode } from '../types';
-import { StarGlyph } from './StarGlyph';
+import { ARWordmark } from './ARMonogram';
 import { CurrencySelector } from './CurrencySelector';
 
 interface NavbarProps {
@@ -61,14 +61,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             onChangeView('web');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="group flex items-center gap-2 focus:outline-none"
+          className="group flex items-center transition-transform duration-300 hover:scale-[1.03] focus:outline-none"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-plum text-goldlight transition-transform duration-500 group-hover:rotate-45">
-            <StarGlyph size={14} />
-          </span>
-          <span className="font-serif text-2xl font-medium italic tracking-[0.06em] text-plum">
-            Calysse
-          </span>
+          <ARWordmark size="md" />
         </button>
 
         {/* Center Nav links (Desktop) */}

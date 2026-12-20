@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, Check, Instagram, Mail, Smartphone } from 'lucide-react';
 import { StarGlyph } from './StarGlyph';
+import { ARWordmark } from './ARMonogram';
 
 interface FooterProps {
   onOpenApp: () => void;
@@ -69,12 +70,7 @@ export const Footer: React.FC<FooterProps> = ({
         {/* Columns */}
         <div className="grid grid-cols-2 gap-10 border-b border-white/15 pb-14 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1">
-            <div className="flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-champagne/40 text-goldlight">
-                <StarGlyph size={14} />
-              </span>
-              <span className="font-serif text-2xl italic tracking-[0.06em]">Calysse</span>
-            </div>
+            <ARWordmark size="md" dark />
             <p className="mt-4 max-w-xs text-xs font-light leading-relaxed text-mist/70">
               Maison de Haute Joaillerie crafting luminous diamonds in silk-soft lavender velvet
               presentations since 1928.
@@ -143,13 +139,13 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Monumental watermark */}
         <div className="mt-10 select-none overflow-hidden text-center">
-          <p className="font-serif text-[clamp(4.5rem,17vw,14rem)] font-light italic leading-[0.82] tracking-[0.06em] text-white/[0.06]">
-            Calysse
+          <p className="font-serif text-[clamp(5.5rem,20vw,16rem)] font-medium leading-[0.8] tracking-[0.28em] text-white/[0.06]">
+            A·R
           </p>
         </div>
 
         <div className="mt-6 flex flex-col items-center justify-between gap-3 text-[10px] uppercase tracking-[0.22em] text-mist/50 sm:flex-row">
-          <p>© 2026 Calysse — The UI Challenge Jewellery Showcase</p>
+          <p>© 2026 AR Maison Joaillerie — The UI Challenge Jewellery Showcase</p>
           <p className="inline-flex items-center gap-2">
             <span>Web & Mobile App Concept</span>
             <Instagram size={13} className="text-goldlight/70" />

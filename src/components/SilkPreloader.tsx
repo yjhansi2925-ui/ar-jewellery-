@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { StarGlyph } from './StarGlyph';
+import { ARMonogram } from './ARMonogram';
 
 interface SilkPreloaderProps {
   onComplete: () => void;
@@ -36,41 +36,40 @@ export const SilkPreloader: React.FC<SilkPreloaderProps> = ({ onComplete }) => {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="relative flex flex-col items-center"
           >
-            {/* Delicate orbital ring */}
-            <div className="relative mb-6 flex h-24 w-24 items-center justify-center">
+            {/* Bespoke AR Monogram crest with orbital ring */}
+            <div className="relative mb-6 flex h-28 w-28 items-center justify-center">
               <motion.svg
                 viewBox="0 0 120 120"
                 className="absolute inset-0 h-full w-full"
                 animate={{ rotate: 360 }}
-                transition={{ duration: 12, repeat: Infinity, ease: 'linear' }}
+                transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
               >
                 <ellipse
                   cx="60"
                   cy="60"
-                  rx="50"
+                  rx="54"
                   ry="24"
                   fill="none"
-                  stroke="rgba(201, 164, 108, 0.6)"
+                  stroke="rgba(201, 164, 108, 0.55)"
                   strokeWidth="1"
                   transform="rotate(-22 60 60)"
                 />
                 <ellipse
                   cx="60"
                   cy="60"
-                  rx="48"
+                  rx="52"
                   ry="20"
                   fill="none"
-                  stroke="rgba(205, 184, 238, 0.35)"
+                  stroke="rgba(205, 184, 238, 0.3)"
                   strokeWidth="0.75"
                   transform="rotate(24 60 60)"
                 />
               </motion.svg>
               <motion.div
-                animate={{ scale: [0.85, 1.15, 0.95, 1], rotate: [0, 90, 90] }}
-                transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-                className="text-goldlight"
+                animate={{ scale: [0.9, 1.06, 1] }}
+                transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
               >
-                <StarGlyph size={28} />
+                <ARMonogram size={68} strokeColor="#FAF8FD" accentColor="#EDD7B2" />
               </motion.div>
             </div>
 
@@ -78,9 +77,9 @@ export const SilkPreloader: React.FC<SilkPreloaderProps> = ({ onComplete }) => {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.15, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="font-serif text-5xl font-light italic tracking-[0.12em] text-champagne-gradient"
+              className="font-serif text-5xl font-medium tracking-[0.28em] text-champagne-gradient"
             >
-              Calysse
+              A·R
             </motion.h1>
             <motion.p
               initial={{ opacity: 0 }}

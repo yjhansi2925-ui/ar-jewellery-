@@ -1,9 +1,9 @@
 {
-  "name": "calysse-jewellery",
+  "name": "ar-jewellery",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "CALYSSE — Haute Joaillerie Web Storefront & Interactive Mobile App Showcase",
+  "description": "AR — Haute Joaillerie Web Storefront & Interactive Mobile App Showcase",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

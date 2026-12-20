@@ -365,7 +365,7 @@ export const PRESS_QUOTES: PressQuote[] = [
   {
     publication: 'VOGUE PARIS',
     quote:
-      '“Calysse dissolves the boundary between haute joaillerie and silk—every facet moves with the quiet poetry of candlelight.”',
+      '“AR dissolves the boundary between haute joaillerie and silk—every facet moves with the quiet poetry of candlelight.”',
     issue: 'Autumn Couture Issue',
   },
   {

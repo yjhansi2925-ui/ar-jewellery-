@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight, Play, Palette, Sparkles, Smartphone } from 'lucide-react';
 import { DiamondOutline, StarGlyph } from './StarGlyph';
+import { ARMonogram } from './ARMonogram';
 import { SparkleCanvas } from './SparkleCanvas';
 import type { CurrencyCode, Product } from '../types';
 import { formatPrice } from '../data/catalogue';
@@ -168,15 +169,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <span className="h-px w-8 bg-plum/25 sm:w-12" />
           </motion.div>
 
-          {/* Soft lavender pill badge */}
+          {/* Soft lavender pill badge with bespoke AR monogram */}
           <motion.div
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 inline-flex items-center gap-2 rounded-full border border-lavender/70 bg-lavender/45 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.26em] text-royal backdrop-blur-md"
+            className="mt-5 inline-flex items-center gap-2.5 rounded-full border border-lavender/70 bg-white/65 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.26em] text-royal shadow-glass backdrop-blur-md"
           >
-            <span>Maison Haute Joaillerie</span>
-            <StarGlyph size={11} className="text-royal" />
+            <ARMonogram size={22} strokeColor="#1E0B38" accentColor="#C9A46C" />
+            <span>AR · Maison Haute Joaillerie</span>
+            <StarGlyph size={10} className="text-champagne" />
           </motion.div>
 
           {/* Monumental Title with Sweeping Orbital Ellipse */}

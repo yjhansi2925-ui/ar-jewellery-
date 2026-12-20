@@ -84,15 +84,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           className="h-full w-full cursor-pointer object-cover transition-all duration-700 group-hover:scale-[1.06]"
         />
 
-        {/* Top badges */}
+        {/* Top ordered edition badge + wishlist */}
         <div className="absolute inset-x-3 top-3 flex items-center justify-between">
-          {product.tag ? (
-            <span className="rounded-full bg-white/85 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-plum shadow-sm backdrop-blur-md">
-              {product.tag}
-            </span>
-          ) : (
-            <span />
-          )}
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-plum shadow-sm backdrop-blur-md">
+            <span className="text-champagne">No. {String(index + 1).padStart(2, '0')}</span>
+            {product.tag ? (
+              <>
+                <span className="text-plum/25">·</span>
+                <span>{product.tag}</span>
+              </>
+            ) : null}
+          </span>
 
           <motion.button
             whileTap={{ scale: 0.78 }}

@@ -20,7 +20,7 @@ export const LookbookPress: React.FC<LookbookPressProps> = ({ products, onQuickV
         {/* Heading */}
         <div className="flex flex-col items-center text-center">
           <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.32em] text-iris">
-            <StarGlyph size={11} className="text-champagne" /> Autumn Campaign
+            <StarGlyph size={11} className="text-champagne" /> 06 · Autumn Campaign
           </p>
           <h2 className="mt-3 font-serif text-4xl font-light italic text-plum sm:text-6xl">
             The Silk <span className="text-royal">Lookbook</span>

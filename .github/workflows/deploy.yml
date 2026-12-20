@@ -1,4 +1,4 @@
-name: Deploy CALYSSE to GitHub Pages
+name: Deploy AR to GitHub Pages
 
 on:
   push:
