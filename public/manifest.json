@@ -1,0 +1,19 @@
+{
+  "name": "VELORÉ — Haute Joaillerie",
+  "short_name": "VELORÉ",
+  "description": "Luxury fine jewellery boutique featuring bespoke solitaires, silk-inspired animations, and private atelier concierge.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF8FD",
+  "theme_color": "#1E0B38",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["shopping", "lifestyle", "luxury"]
+}

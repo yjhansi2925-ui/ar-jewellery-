@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #faf8fd;
+    color: #1e0b38;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(205, 184, 238, 0.55);
+    color: #1e0b38;
+  }
+}
+
+/* Bespoke luxury scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f2ecf9;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #b69fd8, #8c72b5);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2d1154;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Silk background gradients */
+.silk-canvas {
+  background:
+    radial-gradient(60% 55% at 15% 18%, rgba(205, 184, 238, 0.52) 0%, rgba(242, 236, 249, 0.28) 45%, transparent 75%),
+    radial-gradient(50% 50% at 88% 14%, rgba(196, 170, 235, 0.44) 0%, rgba(242, 236, 249, 0.16) 50%, transparent 78%),
+    radial-gradient(45% 45% at 50% 95%, rgba(233, 219, 250, 0.65) 0%, transparent 70%),
+    linear-gradient(180deg, #f8f5fc 0%, #f1eaf9 42%, #faf8fd 100%);
+}
+
+.silk-glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(246, 240, 253, 0.56) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 16px 40px -12px rgba(30, 11, 56, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dark-glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(205, 184, 238, 0.04) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Shimmering silk highlight sweep */
+.glint-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.glint-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 45%,
+    rgba(237, 215, 178, 0.45) 55%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.glint-sweep:hover::after {
+  transform: translateX(300%) skewX(-18deg);
+}
+
+/* Gold hairline divider */
+.gold-rule {
+  background: linear-gradient(90deg, transparent 0%, rgba(201, 164, 108, 0.65) 50%, transparent 100%);
+}
+
+/* Subtle metallic text gradient */
+.text-royal-gradient {
+  background: linear-gradient(135deg, #1e0b38 0%, #3f1c73 48%, #220b42 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-champagne-gradient {
+  background: linear-gradient(135deg, #f3e2c4 0%, #c9a46c 52%, #e6caa0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Safe area padding for mobile PWA bottom bar */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-float,
+  .animate-float-slow,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+}
