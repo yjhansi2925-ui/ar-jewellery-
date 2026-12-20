@@ -108,6 +108,15 @@ export default function App() {
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const handleExploreCategory = (category: CategoryKey = 'all') => {
+    setActiveCategory(category);
+    if (viewMode !== 'web') setViewMode('web');
+    window.setTimeout(() => navigateSection('collections'), viewMode !== 'web' ? 120 : 40);
+  };
+
+  const activeCategoryLabel =
+    CATEGORY_TABS.find((t) => t.key === activeCategory)?.label ?? 'All Creations';
+
   const bagCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
@@ -169,12 +178,13 @@ export default function App() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
             >
-              {/* 1. Monumental Lavender Silk Hero */}
+              {/* 1. Bespoke AR Opening Stage with Direct Category Portals */}
               <HeroSection
                 featuredRing={PRODUCTS[0]}
                 featuredNecklace={PRODUCTS[1]}
+                featuredEarrings={PRODUCTS[2]}
                 currency={currency}
-                onExplore={() => navigateSection('collections')}
+                onExplore={handleExploreCategory}
                 onOpenApp={() => {
                   setViewMode('app');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -191,10 +201,10 @@ export default function App() {
                   {[...Array(2)].map((_, repeat) => (
                     <div key={repeat} className="flex items-center gap-10">
                       {[
-                        'PARIS · GENEVA · JAIPUR',
+                        'AR · MAISON HAUTE JOAILLERIE',
+                        '01 RINGS · 02 NECKLACES · 03 EARRINGS',
                         '18K RECYCLED CHAMPAGNE GOLD',
-                        'ETHICALLY SOURCED GIA DIAMONDS',
-                        'HAND-SET IN SILK VELVET',
+                        '20 GLOBAL CURRENCIES SUPPORTED',
                         'WEB & MOBILE BOUTIQUE EXPERIENCE',
                       ].map((phrase) => (
                         <span
@@ -210,20 +220,94 @@ export default function App() {
                 </div>
               </div>
 
-              {/* 3. Curated Maison Categories */}
-              <section className="mx-auto max-w-7xl px-4 pb-10 pt-24 md:px-8">
+              {/* 3. FIRST DESTINATION — Ordered Explore Collection (No. 01 → 08) */}
+              <section id="collections" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-20 md:px-8 md:py-24">
+                <div className="flex flex-col items-center text-center">
+                  <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.32em] text-iris">
+                    <StarGlyph size={11} className="text-champagne" /> 01 · Explore Collection (No. 01 → 0{filteredProducts.length})
+                  </p>
+                  <h2 className="mt-2 font-serif text-4xl font-light italic text-plum sm:text-6xl">
+                    {activeCategory === 'all' ? (
+                      <>
+                        Luminous <span className="text-royal">Creations</span>
+                      </>
+                    ) : (
+                      <>
+                        Explore <span className="text-royal">{activeCategoryLabel}</span>
+                      </>
+                    )}
+                  </h2>
+                  <p className="mt-2 max-w-md text-xs font-light text-iris sm:text-sm">
+                    {activeCategory === 'all'
+                      ? 'Browse every signature piece in order, switch precious metals live, or inspect details up close.'
+                      : `Viewing ${filteredProducts.length} ordered creation${filteredProducts.length === 1 ? '' : 's'} in ${activeCategoryLabel}. Switch category below or view all.`}
+                  </p>
+
+                  {/* Spring Animated Category Filter Pills */}
+                  <div className="no-scrollbar mt-8 flex max-w-full items-center gap-1.5 overflow-x-auto rounded-full border border-plum/10 bg-silk/80 p-1.5">
+                    {CATEGORY_TABS.map((tab, idx) => {
+                      const active = activeCategory === tab.key;
+                      return (
+                        <button
+                          key={tab.key}
+                          onClick={() => setActiveCategory(tab.key)}
+                          className={`relative shrink-0 rounded-full px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] transition-colors sm:px-5 ${
+                            active ? 'text-pearl' : 'text-iris hover:text-plum'
+                          }`}
+                        >
+                          {active && (
+                            <motion.span
+                              layoutId="collection-tab-pill"
+                              transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                              className="absolute inset-0 rounded-full bg-plum shadow-sm"
+                            />
+                          )}
+                          <span className="relative z-10">
+                            {idx === 0 ? tab.label : `0${idx} · ${tab.label}`}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <motion.div
+                  layout
+                  className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+                >
+                  <AnimatePresence mode="popLayout">
+                    {filteredProducts.map((product, index) => (
+                      <ProductCard
+                        key={product.id}
+                        product={product}
+                        currency={currency}
+                        isWishlisted={wishlistIds.includes(product.id)}
+                        onToggleWishlist={toggleWishlist}
+                        onQuickView={(p, m) => {
+                          setQuickViewMetal(m);
+                          setQuickViewProduct(p);
+                        }}
+                        onAddToBag={(p, m) => addToBag(p, m)}
+                        index={index}
+                      />
+                    ))}
+                  </AnimatePresence>
+                </motion.div>
+              </section>
+
+              {/* 4. Curated Maison Pillars */}
+              <section className="mx-auto max-w-7xl px-4 pb-24 pt-6 md:px-8">
                 <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
                   <div>
                     <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-iris">
-                      <StarGlyph size={11} className="text-champagne" /> 01 · The Maison Pillars
+                      <StarGlyph size={11} className="text-champagne" /> 02 · The Maison Pillars
                     </p>
                     <h2 className="mt-2 font-serif text-4xl font-light italic text-plum sm:text-5xl">
                       Sculpted by <span className="text-royal">Silhouette</span>
                     </h2>
                   </div>
                   <p className="max-w-sm text-xs font-light leading-relaxed text-iris sm:text-sm">
-                    Select a universe to reveal our handcrafted solitaires, luminous pear-drop
-                    halos, and South Sea pearl couture pieces.
+                    Select any universe to jump straight back to its ordered collection above.
                   </p>
                 </div>
 
@@ -231,10 +315,7 @@ export default function App() {
                   {CATEGORIES.map((cat, idx) => (
                     <motion.button
                       key={cat.key}
-                      onClick={() => {
-                        setActiveCategory(cat.key);
-                        navigateSection('collections');
-                      }}
+                      onClick={() => handleExploreCategory(cat.key)}
                       initial={{ opacity: 0, y: 24 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.2 }}
@@ -268,70 +349,6 @@ export default function App() {
                     </motion.button>
                   ))}
                 </div>
-              </section>
-
-              {/* 4. Signature Interactive Collection Grid */}
-              <section id="collections" className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-24">
-                <div className="flex flex-col items-center text-center">
-                  <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.32em] text-iris">
-                    <StarGlyph size={11} className="text-champagne" /> 02 · Ordered Collection (No. 01 → 0{filteredProducts.length})
-                  </p>
-                  <h2 className="mt-2 font-serif text-4xl font-light italic text-plum sm:text-6xl">
-                    Luminous <span className="text-royal">Creations</span>
-                  </h2>
-                  <p className="mt-2 max-w-md text-xs font-light text-iris sm:text-sm">
-                    Hover each card to feel subtle specular tilt, switch precious metals live, or
-                    inspect details up close.
-                  </p>
-
-                  {/* Spring Animated Category Filter Pills */}
-                  <div className="no-scrollbar mt-8 flex max-w-full items-center gap-1.5 overflow-x-auto rounded-full border border-plum/10 bg-silk/80 p-1.5">
-                    {CATEGORY_TABS.map((tab) => {
-                      const active = activeCategory === tab.key;
-                      return (
-                        <button
-                          key={tab.key}
-                          onClick={() => setActiveCategory(tab.key)}
-                          className={`relative shrink-0 rounded-full px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] transition-colors sm:px-5 ${
-                            active ? 'text-pearl' : 'text-iris hover:text-plum'
-                          }`}
-                        >
-                          {active && (
-                            <motion.span
-                              layoutId="collection-tab-pill"
-                              transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                              className="absolute inset-0 rounded-full bg-plum shadow-sm"
-                            />
-                          )}
-                          <span className="relative z-10">{tab.label}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <motion.div
-                  layout
-                  className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
-                >
-                  <AnimatePresence mode="popLayout">
-                    {filteredProducts.map((product, index) => (
-                      <ProductCard
-                        key={product.id}
-                        product={product}
-                        currency={currency}
-                        isWishlisted={wishlistIds.includes(product.id)}
-                        onToggleWishlist={toggleWishlist}
-                        onQuickView={(p, m) => {
-                          setQuickViewMetal(m);
-                          setQuickViewProduct(p);
-                        }}
-                        onAddToBag={(p, m) => addToBag(p, m)}
-                        index={index}
-                      />
-                    ))}
-                  </AnimatePresence>
-                </motion.div>
               </section>
 
               {/* 5. Dramatic Midnight Amethyst Spotlight */}
