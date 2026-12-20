@@ -1,7 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight, Check, Infinity as InfinityIcon, Plus, Sparkles } from 'lucide-react';
 import { CATEGORIES, CURRENCY_RATES, PRODUCTS } from './data/catalogue';
+import { generateVaultBatch } from './data/vaultGenerator';
 import type { BagItem, CategoryKey, CurrencyCode, MetalFinish, Product, ViewMode } from './types';
 import { SilkPreloader } from './components/SilkPreloader';
 import { Navbar } from './components/Navbar';
@@ -17,19 +18,22 @@ import {
   SearchOverlay,
   WishlistDrawer,
 } from './components/BagAndWishlistDrawers';
+import { AddJewelleryModal } from './components/AddJewelleryModal';
 import { MobileAppShowcase } from './components/MobileAppShowcase';
 import { MobileBottomBar } from './components/MobileBottomBar';
 import { Footer } from './components/Footer';
 import { StarGlyph } from './components/StarGlyph';
 
+const CUSTOM_STORAGE_KEY = 'ar-custom-jewellery-v1';
+
 const CATEGORY_TABS: { key: CategoryKey; label: string }[] = [
-  { key: 'all', label: 'All 26 Creations' },
-  { key: 'rings', label: '1. Rings (4)' },
-  { key: 'necklaces', label: '2. Necklaces (5)' },
-  { key: 'earrings', label: '3. Earrings (6)' },
-  { key: 'bracelets', label: '4. Bracelets (5)' },
-  { key: 'bridal', label: '5. Bridal (3)' },
-  { key: 'high-jewellery', label: '6. High Jewellery (3)' },
+  { key: 'all', label: 'All Creations' },
+  { key: 'rings', label: '1. Rings' },
+  { key: 'necklaces', label: '2. Necklaces' },
+  { key: 'earrings', label: '3. Earrings' },
+  { key: 'bracelets', label: '4. Bracelets' },
+  { key: 'bridal', label: '5. Bridal' },
+  { key: 'high-jewellery', label: '6. High Jewellery' },
 ];
 
 export default function App() {
@@ -42,6 +46,67 @@ export default function App() {
   const [bagItems, setBagItems] = useState<BagItem[]>([
     { productId: 'aurora-pear-necklace', metal: 'champagne', size: '18 in', quantity: 1 },
   ]);
+
+  const [customProducts, setCustomProducts] = useState<Product[]>(() => {
+    try {
+      const saved = window.localStorage.getItem(CUSTOM_STORAGE_KEY);
+      return saved ? (JSON.parse(saved) as Product[]) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [vaultProducts, setVaultProducts] = useState<Product[]>([]);
+  const [infiniteMode, setInfiniteMode] = useState(false);
+  const [addModalOpen, setAddModalOpen] = useState(false);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(customProducts));
+    } catch {
+      // ignore storage quota errors for large uploads
+    }
+  }, [customProducts]);
+
+  const allProducts = useMemo(
+    () => [...customProducts, ...PRODUCTS, ...vaultProducts],
+    [customProducts, vaultProducts]
+  );
+
+  const loadMoreVault = (count = 8) => {
+    setVaultProducts((prev) => {
+      const startIndex = PRODUCTS.length + prev.length;
+      const batch = generateVaultBatch(startIndex, count, activeCategory);
+      return [...prev, ...batch];
+    });
+    showToast(`+${count} new AR Vault creations unlocked (Total: ${allProducts.length + count})`);
+  };
+
+  useEffect(() => {
+    if (!infiniteMode || viewMode !== 'web') return;
+    const node = sentinelRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVaultProducts((prev) => {
+            const startIndex = PRODUCTS.length + prev.length;
+            return [...prev, ...generateVaultBatch(startIndex, 8, activeCategory)];
+          });
+        }
+      },
+      { rootMargin: '260px' }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [infiniteMode, viewMode, activeCategory]);
+
+  const handleAddCustomProduct = (product: Product) => {
+    setCustomProducts((prev) => [product, ...prev]);
+    setActiveCategory(product.category);
+    showToast(`Added "${product.name}" to your live AR catalogue!`);
+    window.setTimeout(() => navigateSection('collections'), 120);
+  };
 
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [quickViewMetal, setQuickViewMetal] = useState<MetalFinish | undefined>(undefined);
@@ -95,13 +160,13 @@ export default function App() {
   };
 
   const filteredProducts = useMemo(() => {
-    if (activeCategory === 'all') return PRODUCTS;
-    return PRODUCTS.filter((p) => p.category === activeCategory);
-  }, [activeCategory]);
+    if (activeCategory === 'all') return allProducts;
+    return allProducts.filter((p) => p.category === activeCategory);
+  }, [activeCategory, allProducts]);
 
   const darkSpotlightProducts = useMemo(
-    () => PRODUCTS.filter((p) => p.isDarkSpotlight),
-    []
+    () => allProducts.filter((p) => p.isDarkSpotlight),
+    [allProducts]
   );
 
   const navigateSection = (id: string) => {
@@ -154,7 +219,7 @@ export default function App() {
               transition={{ duration: 0.4 }}
             >
               <MobileAppShowcase
-                products={PRODUCTS}
+                products={allProducts}
                 currency={currency}
                 onChangeCurrency={(code) => {
                   setCurrency(code);
@@ -225,7 +290,7 @@ export default function App() {
               <section id="collections" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-20 md:px-8 md:py-24">
                 <div className="flex flex-col items-center text-center">
                   <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.32em] text-iris">
-                    <StarGlyph size={11} className="text-champagne" /> 01 · Explore Collection (No. 01 → {String(filteredProducts.length).padStart(2, '0')})
+                    <StarGlyph size={11} className="text-champagne" /> 01 · Explore Collection (No. 01 → {String(filteredProducts.length).padStart(2, '0')} · ∞ Vault)
                   </p>
                   <h2 className="mt-2 font-serif text-4xl font-light italic text-plum sm:text-6xl">
                     {activeCategory === 'all' ? (
@@ -238,11 +303,46 @@ export default function App() {
                       </>
                     )}
                   </h2>
-                  <p className="mt-2 max-w-md text-xs font-light text-iris sm:text-sm">
+                  <p className="mt-2 max-w-lg text-xs font-light text-iris sm:text-sm">
                     {activeCategory === 'all'
-                      ? 'Browse every signature piece in order, switch precious metals live, or inspect details up close.'
-                      : `Viewing ${filteredProducts.length} ordered creation${filteredProducts.length === 1 ? '' : 's'} in ${activeCategoryLabel}. Switch category below or view all.`}
+                      ? `${allProducts.length} pieces loaded — unlock unlimited AR Vault creations or add your own custom jewellery anytime.`
+                      : `Viewing ${filteredProducts.length} creation${filteredProducts.length === 1 ? '' : 's'} in ${activeCategoryLabel}. Load more unlimited editions or upload your own.`}
                   </p>
+
+                  {/* Unlimited Vault + Custom Upload Quick Actions */}
+                  <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                    <button
+                      onClick={() => setAddModalOpen(true)}
+                      className="glint-sweep inline-flex items-center gap-2 rounded-full bg-plum px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-pearl shadow-glass transition-transform hover:-translate-y-0.5 hover:bg-royal"
+                    >
+                      <Plus size={13} className="text-goldlight" />
+                      <span>Add Custom Jewellery</span>
+                    </button>
+                    <button
+                      onClick={() => loadMoreVault(8)}
+                      className="inline-flex items-center gap-2 rounded-full border border-champagne/60 bg-goldlight/25 px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-royal transition-colors hover:bg-goldlight/45"
+                    >
+                      <Sparkles size={13} />
+                      <span>Unlock +8 More</span>
+                    </button>
+                    <button
+                      onClick={() => {
+                        setInfiniteMode((v) => {
+                          const next = !v;
+                          showToast(next ? 'Infinite Vault Scroll enabled (∞)' : 'Infinite Vault Scroll paused');
+                          return next;
+                        });
+                      }}
+                      className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] transition-colors ${
+                        infiniteMode
+                          ? 'border-royal bg-royal text-pearl'
+                          : 'border-plum/15 bg-white/80 text-plum hover:border-champagne'
+                      }`}
+                    >
+                      <InfinityIcon size={13} />
+                      <span>{infiniteMode ? 'Auto-Load ∞ On' : 'Infinite Scroll ∞'}</span>
+                    </button>
+                  </div>
 
                   {/* Spring Animated Category Filter Pills */}
                   <div className="no-scrollbar mt-8 flex max-w-full items-center gap-1.5 overflow-x-auto rounded-full border border-plum/10 bg-silk/80 p-1.5">
@@ -263,7 +363,9 @@ export default function App() {
                               className="absolute inset-0 rounded-full bg-plum shadow-sm"
                             />
                           )}
-                          <span className="relative z-10">{tab.label}</span>
+                          <span className="relative z-10">
+                            {tab.label} ({tab.key === 'all' ? allProducts.length : allProducts.filter((p) => p.category === tab.key).length})
+                          </span>
                         </button>
                       );
                     })}
@@ -292,6 +394,30 @@ export default function App() {
                     ))}
                   </AnimatePresence>
                 </motion.div>
+
+                {/* Unlimited Vault Load More & Infinite Scroll Sentinel */}
+                <div ref={sentinelRef} className="mt-12 flex flex-col items-center gap-3 text-center">
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    <button
+                      onClick={() => loadMoreVault(8)}
+                      className="glint-sweep inline-flex items-center gap-2.5 rounded-full bg-plum px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-pearl shadow-luxury transition-transform hover:-translate-y-0.5 hover:bg-royal"
+                    >
+                      <InfinityIcon size={15} className="text-goldlight" />
+                      <span>Load +8 Unlimited Jewellery</span>
+                    </button>
+                    <button
+                      onClick={() => setAddModalOpen(true)}
+                      className="inline-flex items-center gap-2 rounded-full border border-plum/20 bg-white/85 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-plum transition-colors hover:border-champagne hover:bg-white"
+                    >
+                      <Plus size={14} />
+                      <span>Upload Your Own Piece</span>
+                    </button>
+                  </div>
+                  <p className="text-[11px] font-light text-iris">
+                    Showing <strong className="font-semibold text-plum">{filteredProducts.length}</strong> pieces
+                    {infiniteMode ? ' · Auto-loading new Vault creations as you scroll (∞)' : ' · Tap “Load +8” for endless new Vault editions'}
+                  </p>
+                </div>
               </section>
 
               {/* 4. Curated Maison Pillars */}
@@ -472,7 +598,7 @@ export default function App() {
         <BagDrawer
           open={bagOpen}
           items={bagItems}
-          products={PRODUCTS}
+          products={allProducts}
           currency={currency}
           onClose={() => setBagOpen(false)}
           onUpdateQty={updateQty}
@@ -483,7 +609,7 @@ export default function App() {
         <WishlistDrawer
           open={wishlistOpen}
           wishlistIds={wishlistIds}
-          products={PRODUCTS}
+          products={allProducts}
           currency={currency}
           onClose={() => setWishlistOpen(false)}
           onToggleWishlist={toggleWishlist}
@@ -495,13 +621,20 @@ export default function App() {
 
         <SearchOverlay
           open={searchOpen}
-          products={PRODUCTS}
+          products={allProducts}
           currency={currency}
           onClose={() => setSearchOpen(false)}
           onQuickView={(p) => {
             setQuickViewMetal(undefined);
             setQuickViewProduct(p);
           }}
+        />
+
+        <AddJewelleryModal
+          open={addModalOpen}
+          onClose={() => setAddModalOpen(false)}
+          onAddProduct={handleAddCustomProduct}
+          nextNumber={allProducts.length + 1}
         />
 
         <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
