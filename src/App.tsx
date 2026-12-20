@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { ArrowUpRight, Check } from 'lucide-react';
-import { CATEGORIES, PRODUCTS } from './data/catalogue';
+import { CATEGORIES, CURRENCY_RATES, PRODUCTS } from './data/catalogue';
 import type { BagItem, CategoryKey, CurrencyCode, MetalFinish, Product, ViewMode } from './types';
 import { SilkPreloader } from './components/SilkPreloader';
 import { Navbar } from './components/Navbar';
@@ -122,7 +122,10 @@ export default function App() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           currency={currency}
-          onChangeCurrency={setCurrency}
+          onChangeCurrency={(code) => {
+            setCurrency(code);
+            showToast(`Prices switched to ${CURRENCY_RATES[code].label} (${code})`);
+          }}
           wishlistCount={wishlistIds.length}
           bagCount={bagCount}
           onOpenWishlist={() => setWishlistOpen(true)}
@@ -143,6 +146,10 @@ export default function App() {
               <MobileAppShowcase
                 products={PRODUCTS}
                 currency={currency}
+                onChangeCurrency={(code) => {
+                  setCurrency(code);
+                  showToast(`Prices switched to ${CURRENCY_RATES[code].label} (${code})`);
+                }}
                 wishlistIds={wishlistIds}
                 bagItems={bagItems}
                 onToggleWishlist={toggleWishlist}

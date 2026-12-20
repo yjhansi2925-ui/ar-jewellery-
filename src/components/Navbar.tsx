@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Heart, Search, ShoppingBag, Smartphone, Globe } from 'lucide-react';
 import type { CurrencyCode, ViewMode } from '../types';
 import { StarGlyph } from './StarGlyph';
+import { CurrencySelector } from './CurrencySelector';
 
 interface NavbarProps {
   viewMode: ViewMode;
@@ -16,8 +17,6 @@ interface NavbarProps {
   onOpenSearch: () => void;
   onNavigateSection: (id: string) => void;
 }
-
-const CURRENCIES: CurrencyCode[] = ['USD', 'EUR', 'INR'];
 
 export const Navbar: React.FC<NavbarProps> = ({
   viewMode,
@@ -39,11 +38,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  const nextCurrency = () => {
-    const idx = CURRENCIES.indexOf(currency);
-    onChangeCurrency(CURRENCIES[(idx + 1) % CURRENCIES.length]);
-  };
 
   return (
     <motion.header
@@ -137,13 +131,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           </div>
 
-          <button
-            onClick={nextCurrency}
-            title="Switch currency"
-            className="hidden h-9 items-center rounded-full border border-plum/10 bg-white/70 px-3 text-[10px] font-semibold tracking-[0.16em] text-plum transition-colors hover:border-champagne/60 hover:bg-white md:flex"
-          >
-            {currency}
-          </button>
+          <CurrencySelector currency={currency} onChangeCurrency={onChangeCurrency} />
 
           <button
             onClick={onOpenSearch}

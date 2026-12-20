@@ -27,16 +27,50 @@ export const METAL_META: Record<
   },
 };
 
-export const CURRENCY_RATES: Record<CurrencyCode, { symbol: string; rate: number; label: string }> = {
-  USD: { symbol: '$', rate: 1, label: 'USD' },
-  EUR: { symbol: '€', rate: 0.92, label: 'EUR' },
-  INR: { symbol: '₹', rate: 84, label: 'INR' },
-};
+export interface CurrencyMeta {
+  code: CurrencyCode;
+  symbol: string;
+  rate: number;
+  label: string;
+  region: string;
+  locale: string;
+}
+
+export const CURRENCY_LIST: CurrencyMeta[] = [
+  { code: 'USD', symbol: '$', rate: 1, label: 'US Dollar', region: 'United States', locale: 'en-US' },
+  { code: 'INR', symbol: '₹', rate: 84.5, label: 'Indian Rupee', region: 'India (All States)', locale: 'en-IN' },
+  { code: 'EUR', symbol: '€', rate: 0.92, label: 'Euro', region: 'European Union', locale: 'de-DE' },
+  { code: 'GBP', symbol: '£', rate: 0.79, label: 'British Pound', region: 'United Kingdom', locale: 'en-GB' },
+  { code: 'AED', symbol: 'AED ', rate: 3.67, label: 'UAE Dirham', region: 'United Arab Emirates', locale: 'en-AE' },
+  { code: 'SAR', symbol: 'SAR ', rate: 3.75, label: 'Saudi Riyal', region: 'Saudi Arabia', locale: 'en-SA' },
+  { code: 'QAR', symbol: 'QAR ', rate: 3.64, label: 'Qatari Riyal', region: 'Qatar', locale: 'en-QA' },
+  { code: 'KWD', symbol: 'KWD ', rate: 0.31, label: 'Kuwaiti Dinar', region: 'Kuwait', locale: 'en-KW' },
+  { code: 'CHF', symbol: 'CHF ', rate: 0.88, label: 'Swiss Franc', region: 'Switzerland', locale: 'de-CH' },
+  { code: 'JPY', symbol: '¥', rate: 154, label: 'Japanese Yen', region: 'Japan', locale: 'ja-JP' },
+  { code: 'CNY', symbol: '¥', rate: 7.24, label: 'Chinese Yuan', region: 'China', locale: 'zh-CN' },
+  { code: 'SGD', symbol: 'S$', rate: 1.34, label: 'Singapore Dollar', region: 'Singapore', locale: 'en-SG' },
+  { code: 'HKD', symbol: 'HK$', rate: 7.78, label: 'Hong Kong Dollar', region: 'Hong Kong', locale: 'en-HK' },
+  { code: 'AUD', symbol: 'A$', rate: 1.54, label: 'Australian Dollar', region: 'Australia', locale: 'en-AU' },
+  { code: 'CAD', symbol: 'C$', rate: 1.4, label: 'Canadian Dollar', region: 'Canada', locale: 'en-CA' },
+  { code: 'NZD', symbol: 'NZ$', rate: 1.69, label: 'New Zealand Dollar', region: 'New Zealand', locale: 'en-NZ' },
+  { code: 'MYR', symbol: 'RM ', rate: 4.46, label: 'Malaysian Ringgit', region: 'Malaysia', locale: 'en-MY' },
+  { code: 'KRW', symbol: '₩', rate: 1410, label: 'South Korean Won', region: 'South Korea', locale: 'ko-KR' },
+  { code: 'BRL', symbol: 'R$', rate: 5.85, label: 'Brazilian Real', region: 'Brazil', locale: 'pt-BR' },
+  { code: 'ZAR', symbol: 'R', rate: 18.1, label: 'South African Rand', region: 'South Africa', locale: 'en-ZA' },
+];
+
+export const CURRENCY_RATES: Record<CurrencyCode, CurrencyMeta> = CURRENCY_LIST.reduce(
+  (acc, item) => {
+    acc[item.code] = item;
+    return acc;
+  },
+  {} as Record<CurrencyCode, CurrencyMeta>
+);
 
 export function formatPrice(amountUSD: number, currency: CurrencyCode): string {
-  const { symbol, rate } = CURRENCY_RATES[currency];
-  const value = Math.round(amountUSD * rate);
-  return `${symbol}${value.toLocaleString(currency === 'INR' ? 'en-IN' : 'en-US')}`;
+  const meta = CURRENCY_RATES[currency] ?? CURRENCY_RATES.USD;
+  const value = Math.round(amountUSD * meta.rate);
+  return `${meta.symbol}${value.toLocaleString(meta.locale)}`;
 }
 
 export const CATEGORIES = [

@@ -18,10 +18,12 @@ import {
 import type { AppScreen, BagItem, CurrencyCode, MetalFinish, Product } from '../types';
 import { formatPrice, METAL_META } from '../data/catalogue';
 import { StarGlyph } from './StarGlyph';
+import { CurrencySelector } from './CurrencySelector';
 
 interface MobileAppShowcaseProps {
   products: Product[];
   currency: CurrencyCode;
+  onChangeCurrency: (code: CurrencyCode) => void;
   wishlistIds: string[];
   bagItems: BagItem[];
   onToggleWishlist: (id: string) => void;
@@ -33,6 +35,7 @@ interface MobileAppShowcaseProps {
 export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
   products,
   currency,
+  onChangeCurrency,
   wishlistIds,
   bagItems,
   onToggleWishlist,
@@ -628,6 +631,13 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
               <Download size={13} />
               <span>Install PWA</span>
             </button>
+
+            <CurrencySelector
+              currency={currency}
+              onChangeCurrency={onChangeCurrency}
+              variant="card"
+              align="left"
+            />
           </div>
 
           <AnimatePresence>

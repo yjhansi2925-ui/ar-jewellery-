@@ -8,7 +8,27 @@ export type CategoryKey =
 
 export type MetalFinish = 'champagne' | 'rose' | 'platinum';
 
-export type CurrencyCode = 'USD' | 'EUR' | 'INR';
+export type CurrencyCode =
+  | 'USD'
+  | 'INR'
+  | 'EUR'
+  | 'GBP'
+  | 'AED'
+  | 'SAR'
+  | 'QAR'
+  | 'KWD'
+  | 'CHF'
+  | 'JPY'
+  | 'CNY'
+  | 'SGD'
+  | 'HKD'
+  | 'AUD'
+  | 'CAD'
+  | 'NZD'
+  | 'MYR'
+  | 'KRW'
+  | 'BRL'
+  | 'ZAR';
 
 export type ViewMode = 'web' | 'app';
 
