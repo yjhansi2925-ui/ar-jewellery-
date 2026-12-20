@@ -172,7 +172,7 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
               {/* Quick Categories Carousel */}
               <div className="no-scrollbar mt-5 flex gap-2 overflow-x-auto pb-1">
                 {[
-                  { key: 'all', label: 'All (16)' },
+                  { key: 'all', label: 'All (26)' },
                   { key: 'rings', label: '1. Rings' },
                   { key: 'necklaces', label: '2. Necklaces' },
                   { key: 'earrings', label: '3. Earrings' },
@@ -205,7 +205,7 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
                 </button>
               </div>
               <div className="mt-3 grid grid-cols-2 gap-3">
-                {[products[3], products[6], products[10], products[13]].map((p) => {
+                {[products[4], products[9], products[15], products[23]].map((p) => {
                   const saved = wishlistIds.includes(p.id);
                   return (
                     <div

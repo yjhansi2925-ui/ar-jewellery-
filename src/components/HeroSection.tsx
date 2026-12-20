@@ -23,12 +23,12 @@ const PORTAL_CATEGORIES: {
   label: string;
   note: string;
 }[] = [
-  { key: 'rings', index: '1', label: '1. Rings', note: '3 Pieces' },
-  { key: 'necklaces', index: '2', label: '2. Necklaces', note: '3 Pieces' },
-  { key: 'earrings', index: '3', label: '3. Earrings', note: '4 Pieces' },
-  { key: 'bracelets', index: '4', label: '4. Bracelets', note: '3 Pieces' },
-  { key: 'bridal', index: '5', label: '5. Bridal', note: 'Eternity' },
-  { key: 'high-jewellery', index: '6', label: '6. Couture', note: '2 Pieces' },
+  { key: 'rings', index: '1', label: '1. Rings', note: '4 Pieces' },
+  { key: 'necklaces', index: '2', label: '2. Necklaces', note: '5 Pieces' },
+  { key: 'earrings', index: '3', label: '3. Earrings', note: '6 Pieces' },
+  { key: 'bracelets', index: '4', label: '4. Bracelets', note: '5 Pieces' },
+  { key: 'bridal', index: '5', label: '5. Bridal', note: '3 Pieces' },
+  { key: 'high-jewellery', index: '6', label: '6. Couture', note: '3 Pieces' },
 ];
 
 export const HeroSection: React.FC<HeroSectionProps> = ({

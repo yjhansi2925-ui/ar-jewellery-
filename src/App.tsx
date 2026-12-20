@@ -23,13 +23,13 @@ import { Footer } from './components/Footer';
 import { StarGlyph } from './components/StarGlyph';
 
 const CATEGORY_TABS: { key: CategoryKey; label: string }[] = [
-  { key: 'all', label: 'All 16 Creations' },
-  { key: 'rings', label: '1. Rings' },
-  { key: 'necklaces', label: '2. Necklaces' },
-  { key: 'earrings', label: '3. Earrings' },
-  { key: 'bracelets', label: '4. Bracelets' },
-  { key: 'bridal', label: '5. Bridal' },
-  { key: 'high-jewellery', label: '6. High Jewellery' },
+  { key: 'all', label: 'All 26 Creations' },
+  { key: 'rings', label: '1. Rings (4)' },
+  { key: 'necklaces', label: '2. Necklaces (5)' },
+  { key: 'earrings', label: '3. Earrings (6)' },
+  { key: 'bracelets', label: '4. Bracelets (5)' },
+  { key: 'bridal', label: '5. Bridal (3)' },
+  { key: 'high-jewellery', label: '6. High Jewellery (3)' },
 ];
 
 export default function App() {
@@ -182,8 +182,8 @@ export default function App() {
               {/* 1. Bespoke AR Opening Stage with Direct Category Portals */}
               <HeroSection
                 featuredRing={PRODUCTS[0]}
-                featuredNecklace={PRODUCTS[3]}
-                featuredEarrings={PRODUCTS[6]}
+                featuredNecklace={PRODUCTS[4]}
+                featuredEarrings={PRODUCTS[9]}
                 currency={currency}
                 onExplore={handleExploreCategory}
                 onOpenApp={() => {
@@ -204,7 +204,7 @@ export default function App() {
                       {[
                         'AR · MAISON HAUTE JOAILLERIE',
                         '1. RINGS · 2. NECKLACES · 3. EARRINGS · 4. BRACELETS',
-                        '16 UNIQUE ONE-OF-A-KIND PIECES',
+                        '26 UNIQUE ONE-OF-A-KIND PIECES',
                         '20 GLOBAL CURRENCIES SUPPORTED',
                         'WEB & MOBILE BOUTIQUE EXPERIENCE',
                       ].map((phrase) => (
