@@ -379,12 +379,12 @@ export default function App() {
                         <div className="relative h-full w-full overflow-hidden rounded-[1.8rem] bg-pearl">
                           <img
                             src={PRODUCTS[0].image}
-                            alt="Veloré mobile app preview"
+                            alt="Calysse mobile app preview"
                             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                           />
                           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-midnight/85 via-midnight/35 to-transparent p-3.5 text-left text-pearl">
                             <p className="text-[8px] uppercase tracking-[0.24em] text-goldlight">
-                              Veloré App
+                              Calysse App
                             </p>
                             <p className="font-serif text-lg italic">Tap to Preview</p>
                           </div>

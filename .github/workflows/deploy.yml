@@ -1,4 +1,4 @@
-name: Deploy VELORÉ to GitHub Pages
+name: Deploy CALYSSE to GitHub Pages
 
 on:
   push:

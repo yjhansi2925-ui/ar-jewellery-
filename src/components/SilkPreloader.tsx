@@ -80,7 +80,7 @@ export const SilkPreloader: React.FC<SilkPreloaderProps> = ({ onComplete }) => {
               transition={{ delay: 0.15, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="font-serif text-5xl font-light italic tracking-[0.12em] text-champagne-gradient"
             >
-              Veloré
+              Calysse
             </motion.h1>
             <motion.p
               initial={{ opacity: 0 }}

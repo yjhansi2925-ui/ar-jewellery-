@@ -1,4 +1,4 @@
-# VELORÉ — Maison de Haute Joaillerie (Web & Mobile App)
+# CALYSSE — Maison de Haute Joaillerie (Web & Mobile App)
 
 A luminous luxury jewellery e-commerce **Web storefront** and **interactive Mobile App boutique (installable PWA)** created for *The UI Challenge*.
 

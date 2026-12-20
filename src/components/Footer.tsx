@@ -73,7 +73,7 @@ export const Footer: React.FC<FooterProps> = ({
               <span className="flex h-8 w-8 items-center justify-center rounded-full border border-champagne/40 text-goldlight">
                 <StarGlyph size={14} />
               </span>
-              <span className="font-serif text-2xl italic tracking-[0.06em]">Veloré</span>
+              <span className="font-serif text-2xl italic tracking-[0.06em]">Calysse</span>
             </div>
             <p className="mt-4 max-w-xs text-xs font-light leading-relaxed text-mist/70">
               Maison de Haute Joaillerie crafting luminous diamonds in silk-soft lavender velvet
@@ -144,12 +144,12 @@ export const Footer: React.FC<FooterProps> = ({
         {/* Monumental watermark */}
         <div className="mt-10 select-none overflow-hidden text-center">
           <p className="font-serif text-[clamp(4.5rem,17vw,14rem)] font-light italic leading-[0.82] tracking-[0.06em] text-white/[0.06]">
-            Veloré
+            Calysse
           </p>
         </div>
 
         <div className="mt-6 flex flex-col items-center justify-between gap-3 text-[10px] uppercase tracking-[0.22em] text-mist/50 sm:flex-row">
-          <p>© 2026 Veloré — The UI Challenge Jewellery Showcase</p>
+          <p>© 2026 Calysse — The UI Challenge Jewellery Showcase</p>
           <p className="inline-flex items-center gap-2">
             <span>Web & Mobile App Concept</span>
             <Instagram size={13} className="text-goldlight/70" />

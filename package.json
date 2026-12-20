@@ -1,9 +1,9 @@
 {
-  "name": "velore-jewellery",
+  "name": "calysse-jewellery",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "VELORÉ — Haute Joaillerie Web Storefront & Interactive Mobile App Showcase",
+  "description": "CALYSSE — Haute Joaillerie Web Storefront & Interactive Mobile App Showcase",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

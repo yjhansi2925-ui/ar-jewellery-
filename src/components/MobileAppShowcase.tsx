@@ -99,7 +99,7 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-plum text-goldlight">
               <StarGlyph size={12} />
             </span>
-            <span className="font-serif text-xl italic tracking-[0.06em]">Veloré</span>
+            <span className="font-serif text-xl italic tracking-[0.06em]">Calysse</span>
           </div>
         )}
 
@@ -542,7 +542,7 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
       <div className="fixed inset-0 z-[60] flex flex-col bg-midnight">
         <div className="flex items-center justify-between px-4 py-2 text-pearl">
           <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-goldlight">
-            Veloré App — Fullscreen Mode
+            Calysse App — Fullscreen Mode
           </span>
           <button
             onClick={() => setFullscreen(false)}
@@ -639,7 +639,7 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
                 className="mt-4 max-w-md rounded-2xl border border-champagne/40 bg-white/80 p-3 text-xs text-iris backdrop-blur-md"
               >
                 Open the live deployed URL on iOS Safari or Android Chrome and tap{' '}
-                <strong className="text-plum">Add to Home Screen</strong>—Veloré ships with a full
+                <strong className="text-plum">Add to Home Screen</strong>—Calysse ships with a full
                 web manifest & offline service worker.
               </motion.p>
             )}

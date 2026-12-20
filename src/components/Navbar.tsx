@@ -73,7 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <StarGlyph size={14} />
           </span>
           <span className="font-serif text-2xl font-medium italic tracking-[0.06em] text-plum">
-            Veloré
+            Calysse
           </span>
         </button>
 
