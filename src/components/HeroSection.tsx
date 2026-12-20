@@ -21,12 +21,12 @@ const PORTAL_CATEGORIES: {
   label: string;
   note: string;
 }[] = [
-  { key: 'rings', label: 'Rings', note: 'Solitaires' },
-  { key: 'necklaces', label: 'Necklaces', note: 'Pendants' },
-  { key: 'earrings', label: 'Earrings', note: 'Drops & Studs' },
-  { key: 'bracelets', label: 'Bracelets', note: 'Tennis & Links' },
-  { key: 'bridal', label: 'Bridal', note: 'Heirloom Sets' },
-  { key: 'high-jewellery', label: 'High Jewellery', note: 'Couture' },
+  { key: 'diamond-rings', label: 'Rings', note: 'Solitaires' },
+  { key: 'diamond-necklaces', label: 'Necklaces', note: 'Pendants' },
+  { key: 'diamond-earrings', label: 'Earrings', note: 'Drops & Studs' },
+  { key: 'bracelets', label: 'Bracelets', note: 'Tennis & Bangles' },
+  { key: 'bridal-jewellery', label: 'Bridal', note: 'Indian & Temple' },
+  { key: 'luxury-watches', label: 'Watches', note: 'Swiss Horology' },
 ];
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
@@ -146,7 +146,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           className="hidden lg:col-span-3 lg:flex lg:flex-col lg:items-start"
         >
           <motion.button
-            onClick={() => onExplore('necklaces')}
+            onClick={() => onExplore('diamond-necklaces')}
             style={{ y: leftTiltY }}
             initial={{ opacity: 0, x: -40, rotate: -3 }}
             animate={{ opacity: 1, x: 0, rotate: -2.2 }}
@@ -267,7 +267,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             className="mt-8 grid w-full max-w-md grid-cols-2 gap-3 lg:hidden"
           >
             <button
-              onClick={() => onExplore('necklaces')}
+              onClick={() => onExplore('diamond-necklaces')}
               className="group relative overflow-hidden rounded-[1.5rem] border border-white/80 bg-white/70 p-1.5 text-left shadow-luxury backdrop-blur-md"
             >
               <div className="relative aspect-[3/4] overflow-hidden rounded-[1.2rem]">
@@ -309,7 +309,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           className="hidden lg:col-span-3 lg:flex lg:flex-col lg:items-end"
         >
           <motion.button
-            onClick={() => onExplore('rings')}
+            onClick={() => onExplore('diamond-rings')}
             style={{ y: rightTiltY }}
             initial={{ opacity: 0, x: 40, rotate: 3 }}
             animate={{ opacity: 1, x: 0, rotate: 2.2 }}

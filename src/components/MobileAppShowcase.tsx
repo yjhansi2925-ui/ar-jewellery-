@@ -173,11 +173,12 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
               <div className="no-scrollbar mt-5 flex gap-2 overflow-x-auto pb-1">
                 {[
                   { key: 'all', label: 'All' },
-                  { key: 'rings', label: 'Rings' },
-                  { key: 'necklaces', label: 'Necklaces' },
-                  { key: 'earrings', label: 'Earrings' },
+                  { key: 'diamond-rings', label: 'Rings' },
+                  { key: 'diamond-necklaces', label: 'Necklaces' },
+                  { key: 'diamond-earrings', label: 'Earrings' },
                   { key: 'bracelets', label: 'Bracelets' },
-                  { key: 'bridal', label: 'Bridal' },
+                  { key: 'bridal-jewellery', label: 'Bridal' },
+                  { key: 'luxury-watches', label: 'Watches' },
                 ].map((cat) => (
                   <button
                     key={cat.key}
@@ -205,7 +206,7 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
                 </button>
               </div>
               <div className="mt-3 grid grid-cols-2 gap-3">
-                {[products[4], products[9], products[15], products[23]].map((p) => {
+                {[products[7], products[14], products[20], products[28]].filter(Boolean).map((p) => {
                   const saved = wishlistIds.includes(p.id);
                   return (
                     <div
@@ -258,12 +259,13 @@ export const MobileAppShowcase: React.FC<MobileAppShowcaseProps> = ({
               <div className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto pb-1">
                 {[
                   { key: 'all', label: 'All' },
-                  { key: 'rings', label: 'Rings' },
-                  { key: 'necklaces', label: 'Necklaces' },
-                  { key: 'earrings', label: 'Earrings' },
+                  { key: 'diamond-rings', label: 'Rings' },
+                  { key: 'diamond-necklaces', label: 'Necklaces' },
+                  { key: 'diamond-earrings', label: 'Earrings' },
                   { key: 'bracelets', label: 'Bracelets' },
-                  { key: 'bridal', label: 'Bridal' },
-                  { key: 'high-jewellery', label: 'Couture' },
+                  { key: 'bridal-jewellery', label: 'Bridal' },
+                  { key: 'temple-jewellery', label: 'Temple' },
+                  { key: 'luxury-watches', label: 'Watches' },
                 ].map((cat) => (
                   <button
                     key={cat.key}

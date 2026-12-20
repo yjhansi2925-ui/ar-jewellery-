@@ -40,17 +40,30 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
 }) => {
   const [checkedOut, setCheckedOut] = useState(false);
   const [giftNote, setGiftNote] = useState('');
+  const [promoInput, setPromoInput] = useState('');
+  const [promoApplied, setPromoApplied] = useState(false);
+
+  const originalTotalUSD = items.reduce((sum, item) => {
+    const p = products.find((x) => x.id === item.productId);
+    return sum + (p ? (p.originalPriceUSD ?? p.priceUSD) * item.quantity : 0);
+  }, 0);
 
   const subtotalUSD = items.reduce((sum, item) => {
     const p = products.find((x) => x.id === item.productId);
     return sum + (p ? p.priceUSD * item.quantity : 0);
   }, 0);
 
+  const saleSavingsUSD = Math.max(0, originalTotalUSD - subtotalUSD);
+  const promoDiscountUSD = promoApplied ? subtotalUSD * 0.1 : 0;
+  const finalTotalUSD = Math.max(0, subtotalUSD - promoDiscountUSD);
+
   const handleCheckout = () => {
     setCheckedOut(true);
     window.setTimeout(() => {
       onClear();
       setGiftNote('');
+      setPromoApplied(false);
+      setPromoInput('');
     }, 350);
   };
 
@@ -214,22 +227,59 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
             </div>
 
             {items.length > 0 && !checkedOut && (
-              <div className="border-t border-plum/10 bg-white/90 px-6 py-5 backdrop-blur-xl">
-                <div className="flex items-center justify-between text-xs text-iris">
-                  <span>Insured Silk Courier</span>
-                  <span className="font-medium text-royal">Complimentary</span>
+              <div className="border-t border-plum/10 bg-white/95 px-6 py-4 backdrop-blur-xl">
+                {/* Optional Promo Code */}
+                <div className="mb-3 flex items-center gap-2">
+                  <input
+                    value={promoInput}
+                    onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
+                    placeholder="Promo code (try AR10)"
+                    className="flex-1 rounded-full border border-plum/15 bg-pearl px-3.5 py-1.5 text-[11px] uppercase tracking-[0.12em] text-plum outline-none focus:border-champagne"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (promoInput.trim() === 'AR10') setPromoApplied(true);
+                    }}
+                    className="rounded-full border border-plum/20 bg-white px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-plum hover:bg-silk"
+                  >
+                    {promoApplied ? 'Applied ✓' : 'Apply'}
+                  </button>
                 </div>
-                <div className="mt-2 flex items-baseline justify-between">
+
+                <div className="space-y-1.5 text-xs text-iris">
+                  <div className="flex items-center justify-between">
+                    <span>Subtotal ({items.reduce((a, b) => a + b.quantity, 0)} items)</span>
+                    <span className="font-medium text-plum">{formatPrice(subtotalUSD, currency)}</span>
+                  </div>
+                  {saleSavingsUSD > 0 && (
+                    <div className="flex items-center justify-between text-emerald-700">
+                      <span>Catalog Savings</span>
+                      <span>−{formatPrice(saleSavingsUSD, currency)}</span>
+                    </div>
+                  )}
+                  {promoApplied && (
+                    <div className="flex items-center justify-between text-emerald-700">
+                      <span>Code AR10 (10% Off)</span>
+                      <span>−{formatPrice(promoDiscountUSD, currency)}</span>
+                    </div>
+                  )}
+                  <div className="flex items-center justify-between">
+                    <span>Insured Silk Courier</span>
+                    <span className="font-medium text-royal">Complimentary</span>
+                  </div>
+                </div>
+                <div className="mt-2.5 flex items-baseline justify-between border-t border-plum/10 pt-2.5">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-plum">
-                    Total Estimate
+                    Cart Total
                   </span>
                   <span className="font-serif text-3xl font-medium italic text-plum">
-                    {formatPrice(subtotalUSD, currency)}
+                    {formatPrice(finalTotalUSD, currency)}
                   </span>
                 </div>
                 <button
                   onClick={handleCheckout}
-                  className="glint-sweep mt-4 w-full rounded-full bg-plum py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-pearl shadow-luxury transition-colors hover:bg-royal"
+                  className="glint-sweep mt-3.5 w-full rounded-full bg-plum py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-pearl shadow-luxury transition-colors hover:bg-royal"
                 >
                   Complete Demo Order
                 </button>

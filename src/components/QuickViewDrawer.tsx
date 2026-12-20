@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, ExternalLink, Heart, ShieldCheck, ShoppingBag, Sparkles, X } from 'lucide-react';
+import { ArrowUpRight, Check, Heart, ShieldCheck, ShoppingBag, Sparkles, Star, X } from 'lucide-react';
 import type { CurrencyCode, MetalFinish, Product } from '../types';
 import { formatPrice, METAL_META } from '../data/catalogue';
 
@@ -12,6 +12,7 @@ interface QuickViewDrawerProps {
   onClose: () => void;
   onToggleWishlist: (id: string) => void;
   onAddToBag: (product: Product, metal: MetalFinish, size: string, engraving: string) => void;
+  onOpenDetails?: (product: Product, metal: MetalFinish) => void;
 }
 
 export const QuickViewDrawer: React.FC<QuickViewDrawerProps> = ({
@@ -22,6 +23,7 @@ export const QuickViewDrawer: React.FC<QuickViewDrawerProps> = ({
   onClose,
   onToggleWishlist,
   onAddToBag,
+  onOpenDetails,
 }) => {
   const [metal, setMetal] = useState<MetalFinish>('champagne');
   const [size, setSize] = useState('');
@@ -139,9 +141,20 @@ export const QuickViewDrawer: React.FC<QuickViewDrawerProps> = ({
                     </button>
                   </div>
 
-                  <p className="mt-1 font-serif text-2xl font-medium text-royal">
-                    {formatPrice(product.priceUSD, currency)}
-                  </p>
+                  <div className="mt-1 flex flex-wrap items-baseline gap-2.5">
+                    <p className="font-serif text-2xl font-medium text-royal">
+                      {formatPrice(product.priceUSD, currency)}
+                    </p>
+                    {product.originalPriceUSD && (
+                      <span className="text-sm text-iris/60 line-through">
+                        {formatPrice(product.originalPriceUSD, currency)}
+                      </span>
+                    )}
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-plum">
+                      <Star size={11} className="fill-champagne text-champagne" />
+                      {product.rating.toFixed(1)} ({product.reviewCount})
+                    </span>
+                  </div>
                   <p className="mt-3 text-xs font-light leading-relaxed text-iris">
                     {product.description}
                   </p>
@@ -234,18 +247,20 @@ export const QuickViewDrawer: React.FC<QuickViewDrawerProps> = ({
                     </p>
                     <p className="flex items-center gap-2">
                       <Check size={13} className="text-champagne" />
-                      {product.stockNote}
+                      {product.stockNote} · {product.availability}
                     </p>
-                    {product.pinUrl && (
-                      <a
-                        href={product.pinUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 pt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#B82034] hover:underline"
+                    {onOpenDetails && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onClose();
+                          onOpenDetails(product, metal);
+                        }}
+                        className="inline-flex items-center gap-1.5 pt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-royal hover:text-plum"
                       >
-                        <ExternalLink size={12} />
-                        <span>View Original Pin on Pinterest</span>
-                      </a>
+                        <span>Open Full Product Details Page</span>
+                        <ArrowUpRight size={13} />
+                      </button>
                     )}
                   </div>
                 </div>
