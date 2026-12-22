@@ -45,14 +45,14 @@ export const Navbar: React.FC<NavbarProps> = ({
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
-        scrolled ? 'px-3 pt-3 md:px-6' : 'px-4 pt-4 md:px-8 md:pt-5'
+        scrolled ? 'px-2.5 pt-2.5 sm:px-3 sm:pt-3 md:px-6' : 'px-3 pt-3 sm:px-4 sm:pt-4 md:px-8 md:pt-5'
       }`}
     >
       <div
-        className={`mx-auto flex max-w-7xl items-center justify-between rounded-full px-4 transition-all duration-500 md:px-6 ${
+        className={`mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-full px-3 transition-all duration-500 sm:px-4 md:px-6 ${
           scrolled
             ? 'silk-glass h-14 shadow-luxury'
-            : 'h-16 border border-white/55 bg-white/45 backdrop-blur-xl'
+            : 'h-14 border border-white/55 bg-white/60 backdrop-blur-xl sm:h-16'
         }`}
       >
         {/* Brand */}
@@ -89,7 +89,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-2 md:gap-2.5">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2 md:gap-2.5">
           {/* Web / App Switcher */}
           <div className="hidden items-center rounded-full border border-plum/10 bg-silk/80 p-1 sm:flex">
             <button
@@ -152,7 +152,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             onClick={onOpenBag}
             aria-label="Shopping bag"
-            className="glint-sweep flex h-9 items-center gap-2 rounded-full bg-plum px-3.5 text-pearl transition-all hover:bg-royal md:px-4"
+            className="glint-sweep flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-plum px-3 text-pearl transition-all hover:bg-royal sm:gap-2 sm:px-3.5 md:px-4"
           >
             <ShoppingBag size={14} strokeWidth={1.7} />
             <span className="hidden text-[11px] font-medium uppercase tracking-[0.16em] sm:inline">

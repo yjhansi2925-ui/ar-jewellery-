@@ -99,39 +99,74 @@ export const ARHeroSculpture: React.FC<{ className?: string }> = ({ className = 
         <stop offset="100%" stopColor="#1A0832" />
       </linearGradient>
       <linearGradient id="arGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stopColor="#C9A46C" stopOpacity="0.2" />
-        <stop offset="50%" stopColor="#DFC08E" />
-        <stop offset="100%" stopColor="#C9A46C" stopOpacity="0.2" />
+        <stop offset="0%" stopColor="#C9A46C" stopOpacity="0.22" />
+        <stop offset="50%" stopColor="#F3DCAD" />
+        <stop offset="100%" stopColor="#C9A46C" stopOpacity="0.22" />
       </linearGradient>
+      <linearGradient id="arShimmerStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stopColor="#1E0B38" />
+        <stop offset="42%" stopColor="#4E258C" />
+        <stop offset="50%" stopColor="#E6C994">
+          <animate attributeName="offset" values="0.1;0.9;0.1" dur="4.8s" repeatCount="indefinite" />
+        </stop>
+        <stop offset="58%" stopColor="#4E258C" />
+        <stop offset="100%" stopColor="#1A0832" />
+      </linearGradient>
+      <filter id="arStarGlow" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="2.6" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+      <path
+        id="arOrbitPath"
+        d="M26 96 A184 44 0 1 0 394 96 A184 44 0 1 0 26 96"
+      />
     </defs>
 
     {/* Sweeping gilded orbital ribbon across the interlocked AR */}
-    <ellipse
-      cx="210"
-      cy="96"
-      rx="184"
-      ry="44"
-      stroke="url(#arGoldGrad)"
-      strokeWidth="1.5"
-      transform="rotate(-8 210 96)"
-    />
+    <g transform="rotate(-8 210 96)">
+      <ellipse
+        cx="210"
+        cy="96"
+        rx="184"
+        ry="44"
+        stroke="url(#arGoldGrad)"
+        strokeWidth="1.6"
+      />
+      {/* Travelling luminous diamond glint riding the orbit */}
+      <circle r="3.4" fill="#F6E3BC" filter="url(#arStarGlow)">
+        <animateMotion dur="7s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#arOrbitPath" />
+        </animateMotion>
+      </circle>
+      <circle r="1.8" fill="#FFFFFF">
+        <animateMotion dur="7s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#arOrbitPath" />
+        </animateMotion>
+      </circle>
+    </g>
+
     <ellipse
       cx="210"
       cy="96"
       rx="168"
       ry="36"
       stroke="#2D1154"
-      strokeWidth="0.7"
-      strokeOpacity="0.22"
+      strokeWidth="0.75"
+      strokeOpacity="0.24"
       strokeDasharray="4 6"
       transform="rotate(6 210 96)"
-    />
+    >
+      <animate attributeName="stroke-dashoffset" from="0" to="-40" dur="6s" repeatCount="indefinite" />
+    </ellipse>
 
     {/* Sculptural serif A */}
     <path
       d="M116 146L164 34L202 146"
-      stroke="url(#arPlumGrad)"
-      strokeWidth="5.5"
+      stroke="url(#arShimmerStroke)"
+      strokeWidth="5.6"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
@@ -142,36 +177,48 @@ export const ARHeroSculpture: React.FC<{ className?: string }> = ({ className = 
     <path
       d="M133 108H246"
       stroke="url(#arGoldGrad)"
-      strokeWidth="3.2"
+      strokeWidth="3.4"
       strokeLinecap="round"
     />
 
     {/* Interlocked serif R */}
     <path
       d="M202 34H252C279 34 295 49 295 70C295 92 278 106 249 106H202"
-      stroke="url(#arPlumGrad)"
-      strokeWidth="5.5"
+      stroke="url(#arShimmerStroke)"
+      strokeWidth="5.6"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
     <path
       d="M244 106C264 121 280 134 298 146"
-      stroke="url(#arPlumGrad)"
-      strokeWidth="5.5"
+      stroke="url(#arShimmerStroke)"
+      strokeWidth="5.6"
       strokeLinecap="round"
     />
     <path d="M286 146H312" stroke="url(#arPlumGrad)" strokeWidth="2.6" strokeLinecap="round" />
 
-    {/* Crown diamond star above apex */}
+    {/* Crown diamond star above apex with pulsing twinkle */}
     <path
       d="M164 10L168 21L179 25L168 29L164 40L160 29L149 25L160 21L164 10Z"
       fill="#C9A46C"
+      filter="url(#arStarGlow)"
+      className="animate-star-twinkle"
     />
     {/* Accent sparkle on R shoulder */}
     <path
       d="M308 32L310.5 38.5L317 41L310.5 43.5L308 50L305.5 43.5L299 41L305.5 38.5L308 32Z"
       fill="#2D1154"
-      opacity="0.7"
+      opacity="0.75"
+      className="animate-star-twinkle"
+      style={{ animationDelay: '1.1s' }}
+    />
+    {/* Delicate champagne glint near left foot */}
+    <path
+      d="M96 68L98 73L103 75L98 77L96 82L94 77L89 75L94 73L96 68Z"
+      fill="#DFC08E"
+      opacity="0.9"
+      className="animate-star-twinkle"
+      style={{ animationDelay: '0.55s' }}
     />
   </svg>
 );
@@ -181,17 +228,18 @@ export const ARWordmark: React.FC<{
   size?: 'sm' | 'md' | 'lg';
   dark?: boolean;
 }> = ({ className = '', size = 'md', dark = false }) => {
-  const monogramSize = size === 'lg' ? 54 : size === 'sm' ? 30 : 38;
+  const monogramSize = size === 'lg' ? 54 : size === 'sm' ? 30 : 36;
 
   return (
-    <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
+    <span className={`inline-flex items-center gap-1.5 select-none sm:gap-2.5 ${className}`}>
       <ARMonogram
         size={monogramSize}
         strokeColor={dark ? '#FAF8FD' : '#1E0B38'}
         accentColor={dark ? '#EDD7B2' : '#C9A46C'}
+        className="shrink-0"
       />
       {size !== 'sm' && (
-        <span className="flex flex-col leading-none">
+        <span className="hidden flex-col leading-none sm:flex">
           <span
             className={`font-serif text-[13px] font-semibold uppercase tracking-[0.34em] ${
               dark ? 'text-champagne-gradient' : 'text-plum'

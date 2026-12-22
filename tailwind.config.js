@@ -30,6 +30,7 @@ export default {
       },
       animation: {
         marquee: 'marquee 34s linear infinite',
+        'marquee-reverse': 'marquee-reverse 42s linear infinite',
         float: 'float 7s ease-in-out infinite',
         'float-slow': 'float 10s ease-in-out infinite',
         shimmer: 'shimmer 2.8s linear infinite',
@@ -39,6 +40,10 @@ export default {
         marquee: {
           '0%': { transform: 'translateX(0%)' },
           '100%': { transform: 'translateX(-50%)' },
+        },
+        'marquee-reverse': {
+          '0%': { transform: 'translateX(-50%)' },
+          '100%': { transform: 'translateX(0%)' },
         },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },

@@ -21,10 +21,10 @@ const PORTAL_CATEGORIES: {
   label: string;
   note: string;
 }[] = [
+  { key: 'gold-bangles', label: 'Bangles', note: '22K & Pavé' },
   { key: 'diamond-rings', label: 'Rings', note: 'Solitaires' },
   { key: 'diamond-necklaces', label: 'Necklaces', note: 'Pendants' },
   { key: 'diamond-earrings', label: 'Earrings', note: 'Drops & Studs' },
-  { key: 'bracelets', label: 'Bracelets', note: 'Tennis & Bangles' },
   { key: 'bridal-jewellery', label: 'Bridal', note: 'Indian & Temple' },
   { key: 'luxury-watches', label: 'Watches', note: 'Swiss Horology' },
 ];
@@ -69,20 +69,41 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       ref={sectionRef}
       onMouseMove={handleMouseMove}
-      className="relative flex min-h-screen flex-col justify-between overflow-hidden px-4 pb-8 pt-24 md:px-8 md:pb-10 md:pt-28"
+      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden px-4 pb-8 pt-24 md:px-8 md:pb-10 md:pt-28"
       style={{
         background: `
-          radial-gradient(65% 58% at 12% 28%, rgba(45, 17, 84, 0.14) 0%, rgba(205, 184, 238, 0.42) 38%, transparent 72%),
-          radial-gradient(60% 56% at 88% 26%, rgba(30, 11, 56, 0.22) 0%, rgba(201, 164, 108, 0.18) 42%, transparent 74%),
-          radial-gradient(55% 45% at 50% 55%, rgba(255, 250, 244, 0.92) 0%, rgba(242, 236, 249, 0.65) 55%, rgba(226, 212, 242, 0.85) 100%),
+          radial-gradient(65% 58% at 12% 28%, rgba(45, 17, 84, 0.14) 0%, rgba(205, 184, 238, 0.44) 38%, transparent 72%),
+          radial-gradient(60% 56% at 88% 26%, rgba(30, 11, 56, 0.22) 0%, rgba(201, 164, 108, 0.22) 42%, transparent 74%),
+          radial-gradient(55% 45% at 50% 55%, rgba(255, 250, 244, 0.94) 0%, rgba(242, 236, 249, 0.65) 55%, rgba(226, 212, 242, 0.85) 100%),
           linear-gradient(160deg, #EFE7F7 0%, #FAF7FC 48%, #E9DFF3 100%)
         `,
       }}
     >
-      {/* Rich jewellery-shaded velvet & champagne lighting orbs */}
-      <div className="pointer-events-none absolute -left-28 top-10 h-[520px] w-[520px] rounded-full bg-royal/15 blur-[130px]" />
-      <div className="pointer-events-none absolute -right-24 top-8 h-[540px] w-[540px] rounded-full bg-plum/20 blur-[140px]" />
-      <div className="pointer-events-none absolute bottom-0 left-1/2 h-[320px] w-[780px] -translate-x-1/2 rounded-full bg-champagne/25 blur-[120px]" />
+      {/* Rich jewellery-shaded velvet & champagne lighting orbs (animated aurora) */}
+      <div className="animate-hero-aurora pointer-events-none absolute -left-28 top-10 h-[520px] w-[520px] rounded-full bg-royal/20 blur-[130px]" />
+      <div
+        className="animate-hero-aurora pointer-events-none absolute -right-24 top-8 h-[540px] w-[540px] rounded-full bg-plum/20 blur-[140px]"
+        style={{ animationDelay: '-4s' }}
+      />
+      <div
+        className="animate-hero-aurora pointer-events-none absolute bottom-0 left-1/2 h-[320px] w-[780px] -translate-x-1/2 rounded-full bg-champagne/30 blur-[120px]"
+        style={{ animationDelay: '-2s' }}
+      />
+
+      {/* Sweeping diagonal champagne sunlight beam */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          className="animate-hero-beam absolute -top-1/2 left-0 h-[200%] w-64 bg-gradient-to-r from-transparent via-goldlight/45 to-transparent blur-2xl"
+        />
+      </div>
+
+      {/* Concentric pulsing aura rings behind the AR monogram */}
+      <div className="pointer-events-none absolute left-1/2 top-[44%] h-[360px] w-[360px] rounded-full border border-champagne/35 animate-ring-pulse sm:h-[460px] sm:w-[460px]" />
+      <div
+        className="pointer-events-none absolute left-1/2 top-[44%] h-[420px] w-[420px] rounded-full border border-royal/15 animate-ring-pulse sm:h-[540px] sm:w-[540px]"
+        style={{ animationDelay: '2.4s' }}
+      />
+
       {/* Soft top-to-bottom jewellery shadow vignette */}
       <div
         className="pointer-events-none absolute inset-0"
@@ -145,41 +166,71 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           style={{ y: leftParallax, x: leftTiltX }}
           className="hidden lg:col-span-3 lg:flex lg:flex-col lg:items-start"
         >
-          <motion.button
-            onClick={() => onExplore('diamond-necklaces')}
-            style={{ y: leftTiltY }}
-            initial={{ opacity: 0, x: -40, rotate: -3 }}
-            animate={{ opacity: 1, x: 0, rotate: -2.2 }}
-            transition={{ duration: 1.0, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{ y: -8, rotate: 0, scale: 1.03 }}
-            className="group relative w-full max-w-[290px] overflow-hidden rounded-[2.1rem] border border-white/85 bg-white/65 p-2 text-left shadow-[0_36px_80px_-18px_rgba(30,11,56,0.34)] backdrop-blur-xl transition-shadow duration-500 hover:shadow-[0_40px_90px_-15px_rgba(201,164,108,0.45)]"
+          <motion.div
+            animate={{ y: [0, -10, 0] }}
+            transition={{ duration: 6.2, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <div className="relative aspect-[3/4] overflow-hidden rounded-[1.65rem] bg-plum/10">
-              <img
-                src="./images/hero-muse-light.jpg"
-                alt="Modern muse wearing pear diamond halo necklace, earrings and solitaire ring"
-                className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-              />
-              {/* Velvet bottom jewellery shade for crisp text legibility */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/80 via-midnight/15 to-transparent" />
-              <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full border border-white/40 bg-white/85 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-plum backdrop-blur-md">
-                <Sparkles size={10} className="text-champagne" /> Worn in Light
-              </span>
-              <div className="absolute inset-x-4 bottom-4 flex items-end justify-between text-pearl">
-                <div>
-                  <p className="text-[9px] uppercase tracking-[0.22em] text-goldlight">
-                    Necklaces & Drops
-                  </p>
-                  <p className="font-serif text-xl italic leading-tight">
-                    {featuredNecklace.name}
-                  </p>
-                  <p className="mt-0.5 text-[10px] text-mist/85">Explore Collection →</p>
-                </div>
-                <span className="font-serif text-base font-medium text-goldlight">
-                  {formatPrice(featuredNecklace.priceUSD, currency)}
+            <motion.button
+              onClick={() => onExplore('diamond-necklaces')}
+              style={{ y: leftTiltY }}
+              initial={{ opacity: 0, x: -40, rotate: -3 }}
+              animate={{ opacity: 1, x: 0, rotate: -2.2 }}
+              transition={{ duration: 1.0, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -8, rotate: 0, scale: 1.03 }}
+              className="group relative w-full max-w-[290px] overflow-hidden rounded-[2.1rem] border border-white/85 bg-white/65 p-2 text-left shadow-[0_36px_80px_-18px_rgba(30,11,56,0.34)] backdrop-blur-xl transition-shadow duration-500 hover:shadow-[0_40px_90px_-15px_rgba(201,164,108,0.45)]"
+            >
+              <div className="relative aspect-[3/4] overflow-hidden rounded-[1.65rem] bg-plum/10">
+                <img
+                  src="./images/hero-muse-light.jpg"
+                  alt="Modern muse wearing pear diamond halo necklace, earrings and solitaire ring"
+                  className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                />
+                {/* Velvet bottom jewellery shade for crisp text legibility */}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/80 via-midnight/15 to-transparent" />
+                <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full border border-white/40 bg-white/85 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-plum backdrop-blur-md">
+                  <Sparkles size={10} className="text-champagne" /> Worn in Light
                 </span>
+                <div className="absolute inset-x-4 bottom-4 flex items-end justify-between text-pearl">
+                  <div>
+                    <p className="text-[9px] uppercase tracking-[0.22em] text-goldlight">
+                      Necklaces & Drops
+                    </p>
+                    <p className="font-serif text-xl italic leading-tight">
+                      {featuredNecklace.name}
+                    </p>
+                    <p className="mt-0.5 text-[10px] text-mist/85">Explore Collection →</p>
+                  </div>
+                  <span className="font-serif text-base font-medium text-goldlight">
+                    {formatPrice(featuredNecklace.priceUSD, currency)}
+                  </span>
+                </div>
               </div>
-            </div>
+            </motion.button>
+          </motion.div>
+
+          {/* Floating mini jewellery preview pill — Bangles */}
+          <motion.button
+            onClick={() => onExplore('gold-bangles')}
+            initial={{ opacity: 0.9, y: 10 }}
+            animate={{ opacity: 1, y: [0, -5, 0] }}
+            transition={{
+              opacity: { duration: 0.45 },
+              y: { duration: 5.2, repeat: Infinity, ease: 'easeInOut', delay: 0.2 },
+            }}
+            whileHover={{ scale: 1.05 }}
+            className="silk-glass relative z-20 mt-3.5 ml-6 inline-flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 shadow-luxury transition-colors hover:border-champagne"
+          >
+            <img
+              src="./images/bangles-rosegold-pave.jpg"
+              alt="Pavé bangles"
+              className="h-9 w-9 rounded-full object-cover"
+            />
+            <span className="text-left leading-tight">
+              <span className="block font-serif text-sm italic text-plum">Pavé Bangles</span>
+              <span className="block text-[9px] uppercase tracking-[0.16em] text-iris">
+                New Drop
+              </span>
+            </span>
           </motion.button>
         </motion.div>
 
@@ -308,41 +359,71 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           style={{ y: rightParallax, x: rightTiltX }}
           className="hidden lg:col-span-3 lg:flex lg:flex-col lg:items-end"
         >
-          <motion.button
-            onClick={() => onExplore('diamond-rings')}
-            style={{ y: rightTiltY }}
-            initial={{ opacity: 0, x: 40, rotate: 3 }}
-            animate={{ opacity: 1, x: 0, rotate: 2.2 }}
-            transition={{ duration: 1.0, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{ y: -8, rotate: 0, scale: 1.03 }}
-            className="group relative w-full max-w-[290px] overflow-hidden rounded-[2.1rem] border border-champagne/40 bg-midnight/85 p-2 text-left shadow-[0_38px_85px_-16px_rgba(19,7,36,0.48)] backdrop-blur-xl transition-shadow duration-500 hover:shadow-[0_40px_90px_-15px_rgba(201,164,108,0.45)]"
+          <motion.div
+            animate={{ y: [0, 10, 0] }}
+            transition={{ duration: 6.8, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <div className="relative aspect-[3/4] overflow-hidden rounded-[1.65rem] bg-midnight">
-              <img
-                src="./images/hero-muse-dark.jpg"
-                alt="Modern muse wearing stacked diamond tennis bracelets, emerald-cut ring and pendant"
-                className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-              />
-              {/* Deep aubergine jewellery shading gradient */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/85 via-midnight/15 to-transparent" />
-              <span className="absolute right-3 top-3 rounded-full border border-champagne/50 bg-midnight/75 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-goldlight backdrop-blur-md">
-                After Midnight
-              </span>
-              <div className="absolute inset-x-4 bottom-4 flex items-end justify-between text-pearl">
-                <div>
-                  <p className="text-[9px] uppercase tracking-[0.22em] text-goldlight">
-                    Rings & Bracelets
-                  </p>
-                  <p className="font-serif text-xl italic leading-tight">
-                    {featuredRing.name}
-                  </p>
-                  <p className="mt-0.5 text-[10px] text-mist/85">Explore Collection →</p>
-                </div>
-                <span className="font-serif text-base font-medium text-goldlight">
-                  {formatPrice(featuredRing.priceUSD, currency)}
+            <motion.button
+              onClick={() => onExplore('diamond-rings')}
+              style={{ y: rightTiltY }}
+              initial={{ opacity: 0, x: 40, rotate: 3 }}
+              animate={{ opacity: 1, x: 0, rotate: 2.2 }}
+              transition={{ duration: 1.0, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -8, rotate: 0, scale: 1.03 }}
+              className="group relative w-full max-w-[290px] overflow-hidden rounded-[2.1rem] border border-champagne/40 bg-midnight/85 p-2 text-left shadow-[0_38px_85px_-16px_rgba(19,7,36,0.48)] backdrop-blur-xl transition-shadow duration-500 hover:shadow-[0_40px_90px_-15px_rgba(201,164,108,0.45)]"
+            >
+              <div className="relative aspect-[3/4] overflow-hidden rounded-[1.65rem] bg-midnight">
+                <img
+                  src="./images/hero-muse-dark.jpg"
+                  alt="Modern muse wearing stacked diamond tennis bracelets, emerald-cut ring and pendant"
+                  className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                />
+                {/* Deep aubergine jewellery shading gradient */}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/85 via-midnight/15 to-transparent" />
+                <span className="absolute right-3 top-3 rounded-full border border-champagne/50 bg-midnight/75 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-goldlight backdrop-blur-md">
+                  After Midnight
                 </span>
+                <div className="absolute inset-x-4 bottom-4 flex items-end justify-between text-pearl">
+                  <div>
+                    <p className="text-[9px] uppercase tracking-[0.22em] text-goldlight">
+                      Rings & Bracelets
+                    </p>
+                    <p className="font-serif text-xl italic leading-tight">
+                      {featuredRing.name}
+                    </p>
+                    <p className="mt-0.5 text-[10px] text-mist/85">Explore Collection →</p>
+                  </div>
+                  <span className="font-serif text-base font-medium text-goldlight">
+                    {formatPrice(featuredRing.priceUSD, currency)}
+                  </span>
+                </div>
               </div>
-            </div>
+            </motion.button>
+          </motion.div>
+
+          {/* Floating mini jewellery preview pill — Oval Halo Ring */}
+          <motion.button
+            onClick={() => onExplore('engagement-rings')}
+            initial={{ opacity: 0.9, y: 10 }}
+            animate={{ opacity: 1, y: [0, -5, 0] }}
+            transition={{
+              opacity: { duration: 0.45 },
+              y: { duration: 5.6, repeat: Infinity, ease: 'easeInOut', delay: 0.4 },
+            }}
+            whileHover={{ scale: 1.05 }}
+            className="silk-glass relative z-20 mt-3.5 mr-6 inline-flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 shadow-luxury transition-colors hover:border-champagne"
+          >
+            <img
+              src="./images/ring-oval-halo.jpg"
+              alt="Oval Halo Engagement Ring"
+              className="h-9 w-9 rounded-full object-cover"
+            />
+            <span className="text-left leading-tight">
+              <span className="block font-serif text-sm italic text-plum">Halo Solitaires</span>
+              <span className="block text-[9px] uppercase tracking-[0.16em] text-iris">
+                GIA Certified
+              </span>
+            </span>
           </motion.button>
         </motion.div>
       </div>

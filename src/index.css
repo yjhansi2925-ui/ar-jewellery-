@@ -8,12 +8,20 @@
     background-color: #faf8fd;
     color: #1e0b38;
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   ::selection {
@@ -104,10 +112,12 @@
 
 /* Subtle metallic text gradient */
 .text-royal-gradient {
-  background: linear-gradient(135deg, #1e0b38 0%, #3f1c73 48%, #220b42 100%);
+  background: linear-gradient(125deg, #1e0b38 0%, #4b2288 32%, #9a7034 52%, #2d1154 74%, #1e0b38 100%);
+  background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: luxury-text-sheen 7.5s ease-in-out infinite;
 }
 
 .text-champagne-gradient {
@@ -115,6 +125,86 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+@keyframes luxury-text-sheen {
+  0%, 100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+@keyframes hero-aurora {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(26px, -20px, 0) scale(1.1);
+    opacity: 0.96;
+  }
+}
+
+@keyframes star-twinkle {
+  0%, 100% {
+    transform: scale(0.86) rotate(0deg);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.18) rotate(16deg);
+    opacity: 1;
+  }
+}
+
+@keyframes hero-light-beam {
+  0% {
+    transform: translateX(-140%) rotate(18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.48;
+  }
+  60% {
+    opacity: 0.48;
+  }
+  100% {
+    transform: translateX(260%) rotate(18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ring-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.92);
+    opacity: 0.55;
+  }
+  70% {
+    opacity: 0.08;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.22);
+    opacity: 0;
+  }
+}
+
+.animate-hero-aurora {
+  animation: hero-aurora 11s ease-in-out infinite;
+}
+
+.animate-star-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: star-twinkle 3.2s ease-in-out infinite;
+}
+
+.animate-hero-beam {
+  animation: hero-light-beam 7.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-ring-pulse {
+  animation: ring-pulse 4.8s ease-out infinite;
 }
 
 /* Safe area padding for mobile PWA bottom bar */

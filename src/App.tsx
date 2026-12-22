@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { ArrowUpRight, Check, ChevronDown, Infinity as InfinityIcon } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown, Infinity as InfinityIcon, Plus, Sparkles } from 'lucide-react';
 import {
   ALL_CATEGORIES,
   CATEGORY_MAP,
@@ -42,6 +42,10 @@ import {
 } from './components/BagAndWishlistDrawers';
 import { MobileAppShowcase } from './components/MobileAppShowcase';
 import { MobileBottomBar } from './components/MobileBottomBar';
+import { AddJewelleryModal } from './components/AddJewelleryModal';
+import { BespokeAtelierLab } from './components/BespokeAtelierLab';
+import { CompleteTheLookStylist } from './components/CompleteTheLookStylist';
+import { ScrollProgressGold } from './components/ScrollProgressGold';
 import { Footer } from './components/Footer';
 import { StarGlyph } from './components/StarGlyph';
 
@@ -52,8 +56,9 @@ export default function App() {
   const [viewMode, setViewMode] = useState<ViewMode>('web');
   const [currency, setCurrency] = useState<CurrencyCode>('USD');
 
-  // Repository-backed scalable product store
-  const [allProducts] = useState<Product[]>(() => localProductRepository.getAll());
+  // Repository-backed scalable product store (supports unlimited additions)
+  const [allProducts, setAllProducts] = useState<Product[]>(() => localProductRepository.getAll());
+  const [addModalOpen, setAddModalOpen] = useState(false);
 
   // Advanced Filter, Search, Sort & Pagination State
   const [search, setSearch] = useState('');
@@ -129,7 +134,7 @@ export default function App() {
         page,
         PAGE_SIZE
       ),
-    [search, activeCategory, activeGroup, activeMaterial, maxPriceUSD, highlight, sort, page]
+    [allProducts, search, activeCategory, activeGroup, activeMaterial, maxPriceUSD, highlight, sort, page]
   );
 
   // Optional auto-load infinite scrolling via IntersectionObserver
@@ -271,7 +276,8 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       {!loaded && <SilkPreloader onComplete={() => setLoaded(true)} />}
 
-      <div className="min-h-screen bg-pearl text-plum">
+      <div className="min-h-screen w-full overflow-x-clip bg-pearl text-plum">
+        <ScrollProgressGold />
         <Navbar
           viewMode={viewMode === 'app' ? 'app' : 'web'}
           onChangeView={(mode) => {
@@ -359,18 +365,20 @@ export default function App() {
               transition={{ duration: 0.35 }}
             >
               {/* Sculptural AR Opening Stage with Modern Muses */}
-              <HeroSection
-                featuredRing={allProducts[0]}
-                featuredNecklace={allProducts[7] ?? allProducts[1]}
-                featuredEarrings={allProducts[14] ?? allProducts[2]}
-                currency={currency}
-                onExplore={handleExploreCategory}
-                onOpenApp={() => {
-                  setViewMode('app');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                onQuickView={(p) => handleOpenDetails(p)}
-              />
+              <div id="hero-top">
+                <HeroSection
+                  featuredRing={allProducts[0]}
+                  featuredNecklace={allProducts[7] ?? allProducts[1]}
+                  featuredEarrings={allProducts[14] ?? allProducts[2]}
+                  currency={currency}
+                  onExplore={handleExploreCategory}
+                  onOpenApp={() => {
+                    setViewMode('app');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  onQuickView={(p) => handleOpenDetails(p)}
+                />
+              </div>
 
               {/* Luxury Editorial Ribbon */}
               <div className="relative overflow-hidden border-y border-plum/10 bg-midnight py-3.5 text-goldlight">
@@ -379,7 +387,8 @@ export default function App() {
                     <div key={repeat} className="flex items-center gap-10">
                       {[
                         'PARIS · GENEVA · JAIPUR',
-                        '24 LUXURY JEWELLERY CATEGORIES',
+                        '22K BANGLES, RINGS & TEMPLE CHOKERS',
+                        'UNLIMITED JEWELLERY VAULT',
                         'GIA DIAMONDS & SWISS HOROLOGY',
                         'COMPLIMENTARY INSURED WORLDWIDE COURIER',
                         '20 GLOBAL CURRENCIES SUPPORTED',
@@ -396,6 +405,71 @@ export default function App() {
                   ))}
                 </div>
               </div>
+
+              {/* Animated Gliding Jewellery Showcase Strip — Instant Visual Attraction */}
+              <section className="relative overflow-hidden border-b border-plum/10 bg-gradient-to-b from-silk/80 to-pearl py-8">
+                <div className="mx-auto mb-5 flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 md:px-8">
+                  <div className="flex items-center gap-2">
+                    <Sparkles size={14} className="text-champagne" />
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-plum">
+                      Trending Highlights · Hover to Pause · Click to Inspect
+                    </span>
+                  </div>
+                  <button
+                    onClick={() => setAddModalOpen(true)}
+                    className="glint-sweep inline-flex items-center gap-1.5 rounded-full border border-plum/20 bg-white px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-plum shadow-sm transition-colors hover:border-champagne hover:bg-plum hover:text-pearl"
+                  >
+                    <Plus size={12} />
+                    <span>Add Jewellery</span>
+                  </button>
+                </div>
+
+                <div className="group relative overflow-hidden">
+                  <div className="flex w-max animate-marquee-reverse gap-4 px-4 group-hover:[animation-play-state:paused]">
+                    {[...Array(2)].map((_, rep) =>
+                      allProducts
+                        .filter((p) =>
+                          [
+                            'maharani-royal-gold-bangles',
+                            'celeste-oval-halo-engagement',
+                            'lakshmi-temple-gold-choker',
+                            'jardin-emerald-chandelier-drops',
+                            'lumiere-rosegold-pave-bangles',
+                            'celeste-solitaire',
+                            'aurora-pear-necklace',
+                            'seamaster-blue-chronograph',
+                          ].includes(p.id)
+                        )
+                        .map((item) => (
+                          <button
+                            key={`reel-${rep}-${item.id}`}
+                            onClick={() => handleOpenDetails(item)}
+                            className="flex w-60 shrink-0 items-center gap-3 rounded-2xl border border-white/90 bg-white/85 p-2 text-left shadow-glass backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-champagne hover:bg-white hover:shadow-luxury sm:w-64"
+                          >
+                            <img
+                              src={item.image}
+                              alt={item.name}
+                              loading="lazy"
+                              className="h-16 w-16 shrink-0 rounded-xl object-cover"
+                            />
+                            <div className="min-w-0 flex-1 pr-1">
+                              <p className="truncate text-[9px] font-semibold uppercase tracking-[0.16em] text-champagne">
+                                {CATEGORY_MAP[item.category]?.shortLabel}
+                              </p>
+                              <p className="truncate font-serif text-base font-medium italic leading-tight text-plum">
+                                {item.name}
+                              </p>
+                              <p className="mt-0.5 text-[11px] font-medium text-royal">
+                                {CURRENCY_RATES[currency].symbol}
+                                {Math.round(item.priceUSD * CURRENCY_RATES[currency].rate).toLocaleString()}
+                              </p>
+                            </div>
+                          </button>
+                        ))
+                    )}
+                  </div>
+                </div>
+              </section>
 
               {/* MAIN CATALOGUE — Advanced Search, 24 Categories, Filters & Progressive Loading */}
               <section
@@ -418,10 +492,17 @@ export default function App() {
                     )}
                   </h2>
                   <p className="mt-2 max-w-lg text-xs font-light text-iris sm:text-sm">
-                    Explore rings, necklaces, bridal trousseaus, temple gold, men’s icons, and
-                    Swiss watches with live search, material filtering, and instant currency
-                    conversion.
+                    Explore bangles, diamond rings, necklaces, bridal trousseaus, temple gold,
+                    men’s icons, and Swiss watches—plus expand the vault with unlimited custom
+                    pieces anytime.
                   </p>
+                  <button
+                    onClick={() => setAddModalOpen(true)}
+                    className="mt-5 inline-flex items-center gap-2 rounded-full border border-champagne/60 bg-white/85 px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-plum shadow-sm transition-all hover:-translate-y-0.5 hover:bg-plum hover:text-pearl"
+                  >
+                    <Plus size={13} className="text-champagne" />
+                    <span>Add Unlimited Jewellery</span>
+                  </button>
                 </div>
 
                 {/* Advanced Filter, Search & Sort Suite */}
@@ -633,6 +714,31 @@ export default function App() {
                 </div>
               </section>
 
+              {/* Interactive Bespoke Jewellery Customizer Lab */}
+              <BespokeAtelierLab
+                currency={currency}
+                onAddCustomToBag={(customProd, metal, size, engraving) => {
+                  const updated = localProductRepository.addProduct(customProd);
+                  setAllProducts(updated);
+                  addToBag(customProd, metal, size, engraving, 1);
+                  setBagOpen(true);
+                }}
+              />
+
+              {/* Curated Complete the Look Suite Stylist */}
+              <CompleteTheLookStylist
+                products={allProducts}
+                currency={currency}
+                onOpenDetails={handleOpenDetails}
+                onAddSuiteToBag={(items) => {
+                  items.forEach((p) => {
+                    addToBag(p, p.availableMetals[0], p.sizes[0], undefined, 1);
+                  });
+                  showToast(`Added complete ${items.length}-piece suite to your bag`);
+                  setBagOpen(true);
+                }}
+              />
+
               {/* Dramatic Midnight Amethyst Spotlight */}
               <NocturneSpotlight
                 products={darkSpotlightProducts}
@@ -780,6 +886,22 @@ export default function App() {
         />
 
         <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
+
+        <AddJewelleryModal
+          open={addModalOpen}
+          onClose={() => setAddModalOpen(false)}
+          onAddProduct={(newProd) => {
+            const updated = localProductRepository.addProduct(newProd);
+            setAllProducts(updated);
+            setActiveCategory('all');
+            setActiveGroup('All');
+            setHighlight('all');
+            setSort('newest');
+            setPage(1);
+            showToast(`Added "${newProd.name}" to your unlimited vault`);
+            window.setTimeout(() => navigateSection('collections'), 120);
+          }}
+        />
 
         {/* Subtle luxury toast */}
         <AnimatePresence>
