@@ -69,6 +69,8 @@ export type SortOption =
 
 export type HighlightFilter = 'all' | 'new' | 'bestseller' | 'trending';
 
+export type EditionType = 'fine' | 'imitation';
+
 export type CurrencyCode =
   | 'USD'
   | 'INR'
@@ -141,6 +143,9 @@ export interface Product {
   availableMetals: MetalFinish[];
   colors: string[];
   stockNote: string;
+  edition?: EditionType; // Defaults to 'fine' when omitted
+  inspiredById?: string; // Links an imitation piece to its fine-jewellery twin
+  platingNote?: string;  // Honest plating / alloy finish details for imitation pieces
 }
 
 export interface BagItem {
@@ -173,6 +178,7 @@ export interface ProductQuery {
   minPriceUSD?: number;
   maxPriceUSD?: number;
   highlight?: HighlightFilter;
+  edition?: 'all' | EditionType;
   sort?: SortOption;
 }
 

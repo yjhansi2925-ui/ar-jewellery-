@@ -5,7 +5,8 @@ A luminous luxury jewellery e-commerce **Web storefront** and **interactive Mobi
 ## Highlights
 
 - **Bespoke Lavender Silk & Champagne Gold Art Direction** — Pearl alabaster canvas, royal plum typography (`Cormorant Garamond` + `Plus Jakarta Sans`), sculpted `AR` SVG crest, bespoke editorial muse photography, and midnight amethyst contrast sections.
-- **Scalable 24-Category Luxury Collection** — Diamond Rings, Gold Rings, Platinum Rings, Engagement Rings, Wedding Rings, Diamond Necklaces, Gold Necklaces, Pendants, Choker Necklaces, Diamond Earrings, Gold Earrings, Stud Earrings, Hoop Earrings, Bracelets, Gold Bangles, Platinum Jewellery, Bridal Jewellery, Traditional Indian Jewellery, Temple Jewellery, Antique Jewellery, Men's Jewellery, Luxury Watches, Custom Jewellery, and Daily Wear Jewellery — **39 unique flagship creations** with **39 unique local studio photographs** plus an **Add Unlimited Jewellery** studio modal (upload photo, direct URL, or studio preset).
+- **Scalable 24-Category Luxury Collection + Imitation Edition** — **39 Fine Jewellery** creations + **12 transparently labeled Real-Look Imitation Edition** twins (1-gram gold plated, American Diamond CZ, antique matte temple collars) plus **Unlimited Vault** endless generation and the **Add Unlimited Jewellery** studio modal (upload photo, URL, or preset).
+- **Spot The Real — Fine vs Imitation Lab** — interactive side-by-side comparison and eye-score challenge pairing fine heirlooms against their visually matched imitation twins, with clear `Fine Jewellery` vs `Imitation Edition` seals on cards, detail pages, quick view, and shopping bag.
 - **Advanced Shopping & Discovery**
   - Live search, 24-category & group filters, Material multi-filter, Max Price range slider with presets
   - Sort by Featured, Popularity, Price (Low → High / High → Low), Rating, New Arrivals, and Highest Discount

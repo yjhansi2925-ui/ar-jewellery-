@@ -141,7 +141,19 @@ export const QuickViewDrawer: React.FC<QuickViewDrawerProps> = ({
                     </button>
                   </div>
 
-                  <div className="mt-1 flex flex-wrap items-baseline gap-2.5">
+                  <div className="mt-1 flex flex-wrap items-center gap-2">
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.16em] ${
+                        product.edition === 'imitation'
+                          ? 'bg-champagne text-midnight'
+                          : 'bg-midnight text-goldlight'
+                      }`}
+                    >
+                      {product.edition === 'imitation' ? 'Imitation · Real-Look' : 'Fine Jewellery'}
+                    </span>
+                    <span className="text-[10px] text-iris">{product.purity}</span>
+                  </div>
+                  <div className="mt-1.5 flex flex-wrap items-baseline gap-2.5">
                     <p className="font-serif text-2xl font-medium text-royal">
                       {formatPrice(product.priceUSD, currency)}
                     </p>

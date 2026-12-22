@@ -176,6 +176,15 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                             </button>
                           </div>
                           <p className="text-[10px] text-iris">
+                            <span
+                              className={`mr-1.5 rounded-full px-1.5 py-0.5 text-[8px] font-semibold uppercase tracking-[0.1em] ${
+                                product.edition === 'imitation'
+                                  ? 'bg-champagne/30 text-plum'
+                                  : 'bg-plum/10 text-royal'
+                              }`}
+                            >
+                              {product.edition === 'imitation' ? 'Imitation' : 'Fine'}
+                            </span>
                             {METAL_META[item.metal].short} · Size {item.size}
                           </p>
                           {item.engraving && (

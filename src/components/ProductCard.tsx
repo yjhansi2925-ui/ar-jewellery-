@@ -93,6 +93,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         {/* Top badges */}
         <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
           <div className="flex flex-col items-start gap-1.5">
+            <span
+              className={`rounded-full px-2.5 py-0.5 text-[8px] font-semibold uppercase tracking-[0.18em] shadow-sm backdrop-blur-md ${
+                product.edition === 'imitation'
+                  ? 'bg-champagne/95 text-midnight'
+                  : 'bg-midnight/80 text-goldlight'
+              }`}
+            >
+              {product.edition === 'imitation' ? 'Imitation · Real-Look' : 'Fine Jewellery'}
+            </span>
             {product.tag && (
               <span className="rounded-full bg-white/90 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-plum shadow-sm backdrop-blur-md">
                 {product.tag}

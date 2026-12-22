@@ -184,13 +184,34 @@ export const ProductDetailsPage: React.FC<ProductDetailsPageProps> = ({
           {/* RIGHT: Luxury Details & Purchase Configurator */}
           <div className="flex flex-col lg:col-span-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-lavender/45 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-royal">
-                <Sparkles size={11} /> {product.collection}
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] ${
+                    product.edition === 'imitation'
+                      ? 'bg-champagne text-midnight'
+                      : 'bg-midnight text-goldlight'
+                  }`}
+                >
+                  {product.edition === 'imitation'
+                    ? 'Imitation Edition · Real-Look'
+                    : 'Fine Jewellery · Authentic'}
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-lavender/45 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-royal">
+                  <Sparkles size={11} /> {product.collection}
+                </span>
+              </div>
               <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-iris">
                 SKU: {product.sku}
               </span>
             </div>
+
+            {product.edition === 'imitation' && (
+              <div className="mt-3 rounded-2xl border border-champagne/50 bg-champagne/10 px-4 py-2.5 text-[11px] leading-relaxed text-plum">
+                <strong>Honest Imitation Notice:</strong>{' '}
+                {product.platingNote ??
+                  'Fashion real-look plated jewellery crafted for everyday elegance and travel — not solid gold or natural diamond.'}
+              </div>
+            )}
 
             <h1 className="mt-4 font-serif text-4xl font-light italic leading-[1.04] text-plum sm:text-5xl">
               {product.name}

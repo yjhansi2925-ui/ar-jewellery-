@@ -4,6 +4,7 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 const CHAPTERS = [
   { id: 'hero-top', label: 'Maison' },
   { id: 'collections', label: 'Catalogue' },
+  { id: 'real-vs-imitation', label: 'Spot Real' },
   { id: 'bespoke-lab', label: 'Bespoke Lab' },
   { id: 'suite-stylist', label: 'Stylist' },
   { id: 'nocturne', label: 'Nocturne' },

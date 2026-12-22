@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ImagePlus, Plus, Sparkles, Upload, X } from 'lucide-react';
-import type { AvailabilityStatus, CategoryKey, MaterialType, MetalFinish, Product } from '../types';
+import type { AvailabilityStatus, CategoryKey, EditionType, MaterialType, MetalFinish, Product } from '../types';
 import { ALL_CATEGORIES, MATERIAL_OPTIONS } from '../data/catalogue';
 
 interface AddJewelleryModalProps {
@@ -32,6 +32,7 @@ export const AddJewelleryModal: React.FC<AddJewelleryModalProps> = ({
   const [priceUSD, setPriceUSD] = useState('2450');
   const [originalPriceUSD, setOriginalPriceUSD] = useState('2900');
   const [material, setMaterial] = useState<MaterialType>('22K Gold');
+  const [edition, setEdition] = useState<EditionType>('imitation');
   const [availability, setAvailability] = useState<AvailabilityStatus>('In Stock');
   const [carat, setCarat] = useState('1.80 ctw');
   const [description, setDescription] = useState('');
@@ -95,8 +96,15 @@ export const AddJewelleryModal: React.FC<AddJewelleryModalProps> = ({
       id: `custom-${idSlug || 'piece'}-${uniqueSuffix}`,
       sku: `AR-CV-${uniqueSuffix.toUpperCase()}`,
       name: trimmedName,
-      subtitle: subtitle.trim() || `${catMeta?.shortLabel ?? 'Fine'} Atelier Creation`,
-      collection: 'Private Vault',
+      subtitle:
+        subtitle.trim() ||
+        `${edition === 'imitation' ? 'Imitation Real-Look · ' : ''}${catMeta?.shortLabel ?? 'Fine'} Creation`,
+      collection: edition === 'imitation' ? 'Imitation Edition' : 'Private Vault',
+      edition,
+      platingNote:
+        edition === 'imitation'
+          ? 'Real-look 1-gram gold / American Diamond (CZ) imitation finish'
+          : undefined,
       category,
       priceUSD: parsedPrice,
       originalPriceUSD: parsedOrig && parsedOrig > parsedPrice ? parsedOrig : undefined,
@@ -185,6 +193,40 @@ export const AddJewelleryModal: React.FC<AddJewelleryModalProps> = ({
             </div>
 
             <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+              {/* Edition selector: Imitation vs Fine */}
+              <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-plum/10 bg-silk/70 p-2">
+                {(
+                  [
+                    { key: 'imitation', label: 'Imitation Edition (1-Gram / AD)' },
+                    { key: 'fine', label: 'Fine Jewellery (18K / 22K / GIA)' },
+                  ] as const
+                ).map((item) => (
+                  <button
+                    key={item.key}
+                    type="button"
+                    onClick={() => {
+                      setEdition(item.key);
+                      if (item.key === 'imitation' && Number(priceUSD) > 500) {
+                        setPriceUSD('65');
+                        setOriginalPriceUSD('95');
+                      } else if (item.key === 'fine' && Number(priceUSD) < 300) {
+                        setPriceUSD('2450');
+                        setOriginalPriceUSD('2900');
+                      }
+                    }}
+                    className={`flex-1 rounded-xl px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                      edition === item.key
+                        ? item.key === 'imitation'
+                          ? 'bg-champagne text-midnight shadow-sm'
+                          : 'bg-plum text-goldlight shadow-sm'
+                        : 'text-iris hover:text-plum'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label className="text-[10px] font-semibold uppercase tracking-[0.18em] text-plum">

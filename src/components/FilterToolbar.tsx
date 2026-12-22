@@ -14,6 +14,7 @@ import type {
   CategoryGroup,
   CategoryKey,
   CurrencyCode,
+  EditionType,
   HighlightFilter,
   MaterialType,
   SortOption,
@@ -39,6 +40,8 @@ interface FilterToolbarProps {
   onChangeMaxPrice: (val: number) => void;
   highlight: HighlightFilter;
   onChangeHighlight: (h: HighlightFilter) => void;
+  edition: 'all' | EditionType;
+  onChangeEdition: (e: 'all' | EditionType) => void;
   sort: SortOption;
   onChangeSort: (s: SortOption) => void;
   currency: CurrencyCode;
@@ -69,6 +72,8 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
   onChangeMaxPrice,
   highlight,
   onChangeHighlight,
+  edition,
+  onChangeEdition,
   sort,
   onChangeSort,
   currency,
@@ -88,10 +93,37 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
     group !== 'All' ||
     material !== 'All' ||
     maxPriceUSD < PRICE_CEILING_USD ||
-    highlight !== 'all';
+    highlight !== 'all' ||
+    edition !== 'all';
 
   return (
     <div className="mx-auto mt-8 w-full max-w-7xl space-y-4">
+      {/* Row 0: Edition Switcher — All / Fine Heirloom / Imitation Edition */}
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        {[
+          { key: 'all' as const, label: 'All Editions (Fine + Imitation)' },
+          { key: 'fine' as const, label: 'Fine Jewellery (18K / 22K / GIA)' },
+          { key: 'imitation' as const, label: 'Imitation Edition (Real-Look)' },
+        ].map((item) => {
+          const active = edition === item.key;
+          return (
+            <button
+              key={item.key}
+              onClick={() => onChangeEdition(item.key)}
+              className={`rounded-full border px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-all ${
+                active
+                  ? item.key === 'imitation'
+                    ? 'border-champagne bg-champagne text-midnight shadow-gold'
+                    : 'border-plum bg-plum text-goldlight shadow-luxury'
+                  : 'border-plum/15 bg-white/85 text-iris hover:border-champagne hover:text-plum'
+              }`}
+            >
+              {item.label}
+            </button>
+          );
+        })}
+      </div>
+
       {/* Row 1: Search Bar + Highlights + Sort + Advanced Filter Toggle */}
       <div className="silk-glass flex flex-col gap-3 rounded-[1.8rem] p-3 lg:flex-row lg:items-center">
         {/* Live Search */}
@@ -270,18 +302,19 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
                 </div>
                 <input
                   type="range"
-                  min={1500}
+                  min={20}
                   max={PRICE_CEILING_USD}
-                  step={500}
+                  step={50}
                   value={maxPriceUSD}
                   onChange={(e) => onChangeMaxPrice(Number(e.target.value))}
                   className="mt-4 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-lavender accent-[#2D1154]"
                 />
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {[
+                    { label: 'Under $100', val: 100 },
+                    { label: 'Under $250', val: 250 },
                     { label: 'Under $3,000', val: 3000 },
                     { label: 'Under $7,500', val: 7500 },
-                    { label: 'Under $15,000', val: 15000 },
                     { label: 'All Prices', val: PRICE_CEILING_USD },
                   ].map((preset) => (
                     <button

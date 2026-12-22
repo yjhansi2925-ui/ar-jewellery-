@@ -8,6 +8,8 @@ import {
   FEATURED_BANNERS,
 } from './data/catalogue';
 import {
+  filterAndSortProducts,
+  generateUnlimitedBatch,
   getRelatedProducts,
   localProductRepository,
   PRICE_CEILING_USD,
@@ -17,6 +19,7 @@ import type {
   CategoryGroup,
   CategoryKey,
   CurrencyCode,
+  EditionType,
   HighlightFilter,
   MaterialType,
   MetalFinish,
@@ -45,6 +48,7 @@ import { MobileBottomBar } from './components/MobileBottomBar';
 import { AddJewelleryModal } from './components/AddJewelleryModal';
 import { BespokeAtelierLab } from './components/BespokeAtelierLab';
 import { CompleteTheLookStylist } from './components/CompleteTheLookStylist';
+import { FineVsImitationLab } from './components/FineVsImitationLab';
 import { ScrollProgressGold } from './components/ScrollProgressGold';
 import { Footer } from './components/Footer';
 import { StarGlyph } from './components/StarGlyph';
@@ -56,8 +60,9 @@ export default function App() {
   const [viewMode, setViewMode] = useState<ViewMode>('web');
   const [currency, setCurrency] = useState<CurrencyCode>('USD');
 
-  // Repository-backed scalable product store (supports unlimited additions)
+  // Repository-backed scalable product store (supports unlimited additions + endless vault batches)
   const [allProducts, setAllProducts] = useState<Product[]>(() => localProductRepository.getAll());
+  const [endlessBatchCount, setEndlessBatchCount] = useState(0);
   const [addModalOpen, setAddModalOpen] = useState(false);
 
   // Advanced Filter, Search, Sort & Pagination State
@@ -67,6 +72,7 @@ export default function App() {
   const [activeMaterial, setActiveMaterial] = useState<MaterialType | 'All'>('All');
   const [maxPriceUSD, setMaxPriceUSD] = useState<number>(PRICE_CEILING_USD);
   const [highlight, setHighlight] = useState<HighlightFilter>('all');
+  const [edition, setEdition] = useState<'all' | EditionType>('all');
   const [sort, setSort] = useState<SortOption>('featured');
   const [page, setPage] = useState(1);
   const [autoLoad, setAutoLoad] = useState(false);
@@ -116,36 +122,55 @@ export default function App() {
   // Reset pagination whenever any filter/sort changes
   useEffect(() => {
     setPage(1);
-  }, [search, activeCategory, activeGroup, activeMaterial, maxPriceUSD, highlight, sort]);
+  }, [search, activeCategory, activeGroup, activeMaterial, maxPriceUSD, highlight, edition, sort]);
 
-  // Query paginated products from repository
-  const pageResult = useMemo(
-    () =>
-      localProductRepository.queryPage(
-        {
-          search,
-          category: activeCategory,
-          group: activeGroup,
-          material: activeMaterial,
-          maxPriceUSD,
-          highlight,
-          sort,
-        },
-        page,
-        PAGE_SIZE
-      ),
-    [allProducts, search, activeCategory, activeGroup, activeMaterial, maxPriceUSD, highlight, sort, page]
-  );
+  // Combine repository products with dynamically generated endless vault batches
+  const liveCatalog = useMemo(() => {
+    if (endlessBatchCount <= 0) return allProducts;
+    const extras: Product[] = [];
+    for (let b = 1; b <= endlessBatchCount; b += 1) {
+      extras.push(...generateUnlimitedBatch(b, 8));
+    }
+    return [...allProducts, ...extras];
+  }, [allProducts, endlessBatchCount]);
 
-  // Optional auto-load infinite scrolling via IntersectionObserver
+  // Query paginated products from live catalogue (Fine + Imitation + Custom + Endless Vault)
+  const pageResult = useMemo(() => {
+    const filtered = filterAndSortProducts(liveCatalog, {
+      search,
+      category: activeCategory,
+      group: activeGroup,
+      material: activeMaterial,
+      maxPriceUSD,
+      highlight,
+      edition,
+      sort,
+    });
+    const total = filtered.length;
+    const end = Math.max(PAGE_SIZE, page * PAGE_SIZE);
+    return {
+      items: filtered.slice(0, end),
+      total,
+      page,
+      pageSize: PAGE_SIZE,
+      hasMore: end < total,
+    };
+  }, [liveCatalog, search, activeCategory, activeGroup, activeMaterial, maxPriceUSD, highlight, edition, sort, page]);
+
+  // Optional auto-load infinite scrolling via IntersectionObserver (auto-expands endless vault too!)
   useEffect(() => {
-    if (!autoLoad || !pageResult.hasMore || viewMode !== 'web') return;
+    if (!autoLoad || viewMode !== 'web') return;
     const node = loadMoreRef.current;
     if (!node) return;
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
-          setPage((prev) => prev + 1);
+          if (pageResult.hasMore) {
+            setPage((prev) => prev + 1);
+          } else {
+            setEndlessBatchCount((b) => b + 1);
+            setPage((prev) => prev + 1);
+          }
         }
       },
       { rootMargin: '240px' }
@@ -259,6 +284,7 @@ export default function App() {
     setActiveMaterial('All');
     setMaxPriceUSD(PRICE_CEILING_USD);
     setHighlight('all');
+    setEdition('all');
     setSort('featured');
     setPage(1);
   };
@@ -525,6 +551,8 @@ export default function App() {
                   onChangeMaxPrice={setMaxPriceUSD}
                   highlight={highlight}
                   onChangeHighlight={setHighlight}
+                  edition={edition}
+                  onChangeEdition={setEdition}
                   sort={sort}
                   onChangeSort={setSort}
                   currency={currency}
@@ -574,7 +602,7 @@ export default function App() {
                   </motion.div>
                 )}
 
-                {/* Progressive Load More / Auto-Load Controls */}
+                {/* Progressive Load More / Endless Unlimited Vault Controls */}
                 <div
                   ref={loadMoreRef}
                   className="mt-12 flex flex-col items-center gap-3 text-center"
@@ -584,10 +612,15 @@ export default function App() {
                     <strong className="font-semibold text-plum">{pageResult.items.length}</strong>{' '}
                     of <strong className="font-semibold text-plum">{pageResult.total}</strong>{' '}
                     matching creations
+                    {endlessBatchCount > 0 && (
+                      <span className="ml-1 text-royal">
+                        (+{endlessBatchCount * 8} Endless Vault editions loaded)
+                      </span>
+                    )}
                   </p>
 
-                  {pageResult.hasMore && (
-                    <div className="flex flex-wrap items-center justify-center gap-3">
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    {pageResult.hasMore ? (
                       <button
                         onClick={() => setPage((p) => p + 1)}
                         className="glint-sweep inline-flex items-center gap-2 rounded-full bg-plum px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-pearl shadow-luxury transition-transform hover:-translate-y-0.5 hover:bg-royal"
@@ -595,20 +628,32 @@ export default function App() {
                         <span>Load More Creations</span>
                         <ChevronDown size={15} className="text-goldlight" />
                       </button>
-
+                    ) : (
                       <button
-                        onClick={() => setAutoLoad((a) => !a)}
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors ${
-                          autoLoad
-                            ? 'border-royal bg-royal text-pearl'
-                            : 'border-plum/15 bg-white/85 text-plum hover:border-champagne'
-                        }`}
+                        onClick={() => {
+                          setEndlessBatchCount((b) => b + 1);
+                          setPage((p) => p + 1);
+                          showToast('Loaded 8 fresh Fine & Imitation creations into your vault');
+                        }}
+                        className="glint-sweep inline-flex items-center gap-2 rounded-full bg-champagne px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-midnight shadow-gold transition-transform hover:-translate-y-0.5 hover:bg-goldlight"
                       >
-                        <InfinityIcon size={14} />
-                        <span>{autoLoad ? 'Auto-Load On' : 'Enable Auto-Load'}</span>
+                        <InfinityIcon size={15} />
+                        <span>Unlock More Unlimited Creations</span>
                       </button>
-                    </div>
-                  )}
+                    )}
+
+                    <button
+                      onClick={() => setAutoLoad((a) => !a)}
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors ${
+                        autoLoad
+                          ? 'border-royal bg-royal text-pearl'
+                          : 'border-plum/15 bg-white/85 text-plum hover:border-champagne'
+                      }`}
+                    >
+                      <InfinityIcon size={14} />
+                      <span>{autoLoad ? 'Infinite Scroll On' : 'Enable Infinite Scroll'}</span>
+                    </button>
+                  </div>
                 </div>
               </section>
 
@@ -713,6 +758,14 @@ export default function App() {
                   </div>
                 </div>
               </section>
+
+              {/* Interactive Spot-the-Real Fine vs Imitation Twin Challenge */}
+              <FineVsImitationLab
+                products={allProducts}
+                currency={currency}
+                onOpenDetails={handleOpenDetails}
+                onAddToBag={(p) => addToBag(p, p.availableMetals[0], p.sizes[0], undefined, 1)}
+              />
 
               {/* Interactive Bespoke Jewellery Customizer Lab */}
               <BespokeAtelierLab
@@ -859,7 +912,7 @@ export default function App() {
         <BagDrawer
           open={bagOpen}
           items={bagItems}
-          products={allProducts}
+          products={liveCatalog}
           currency={currency}
           onClose={() => setBagOpen(false)}
           onUpdateQty={updateQty}
@@ -870,7 +923,7 @@ export default function App() {
         <WishlistDrawer
           open={wishlistOpen}
           wishlistIds={wishlistIds}
-          products={allProducts}
+          products={liveCatalog}
           currency={currency}
           onClose={() => setWishlistOpen(false)}
           onToggleWishlist={toggleWishlist}
@@ -879,7 +932,7 @@ export default function App() {
 
         <SearchOverlay
           open={searchOpen}
-          products={allProducts}
+          products={liveCatalog}
           currency={currency}
           onClose={() => setSearchOpen(false)}
           onQuickView={(p) => handleOpenDetails(p)}

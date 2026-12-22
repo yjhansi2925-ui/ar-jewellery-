@@ -1,5 +1,8 @@
-import type { Product, ProductPageResult, ProductQuery } from '../types';
+import type { EditionType, Product, ProductPageResult, ProductQuery } from '../types';
 import { CATEGORY_MAP, PRODUCTS } from './catalogue';
+import { IMITATION_PRODUCTS } from './imitationCatalogue';
+
+const BASE_PRODUCTS: Product[] = [...PRODUCTS, ...IMITATION_PRODUCTS];
 
 /**
  * Scalable product repository abstraction.
@@ -49,9 +52,13 @@ export function filterAndSortProducts(list: Product[], query: ProductQuery): Pro
   const minPrice = query.minPriceUSD ?? 0;
   const maxPrice = query.maxPriceUSD ?? Number.POSITIVE_INFINITY;
   const highlight = query.highlight ?? 'all';
+  const edition = query.edition ?? 'all';
   const sort = query.sort ?? 'featured';
 
   const filtered = list.filter((p) => {
+    const itemEdition: EditionType = p.edition ?? 'fine';
+    if (edition !== 'all' && itemEdition !== edition) return false;
+
     if (category !== 'all' && p.category !== category) return false;
 
     if (category === 'all' && group !== 'All') {
@@ -138,7 +145,7 @@ export function getRelatedProducts(all: Product[], product: Product, limit = 4):
 
 export const localProductRepository: ProductDataAdapter = {
   getAll(): Product[] {
-    return deduplicateProducts([...readStoredProducts(), ...PRODUCTS]);
+    return deduplicateProducts([...readStoredProducts(), ...BASE_PRODUCTS]);
   },
 
   queryPage(query: ProductQuery, page: number, pageSize: number): ProductPageResult {
@@ -165,8 +172,8 @@ export const localProductRepository: ProductDataAdapter = {
 
   addProduct(product: Product): Product[] {
     const current = readStoredProducts();
-    const merged = deduplicateProducts([product, ...current, ...PRODUCTS]);
-    const customOnly = merged.filter((p) => !PRODUCTS.some((base) => base.id === p.id));
+    const merged = deduplicateProducts([product, ...current, ...BASE_PRODUCTS]);
+    const customOnly = merged.filter((p) => !BASE_PRODUCTS.some((base) => base.id === p.id));
     try {
       window.localStorage.setItem(CUSTOM_DB_KEY, JSON.stringify(customOnly));
     } catch {
@@ -175,5 +182,70 @@ export const localProductRepository: ProductDataAdapter = {
     return merged;
   },
 };
+
+const ENDLESS_ADJECTIVES = [
+  'Celestial',
+  'Imperial',
+  'Opulent',
+  'Aurelia',
+  'Nocturne',
+  'Velvet',
+  'Sovereign',
+  'Seraphina',
+  'Luminescent',
+  'Maharani',
+  'Mirage',
+  'Elysian',
+];
+
+const ENDLESS_FINISHES = [
+  'Signature Edition',
+  'Collector Run',
+  'Festive Release',
+  'Royal Capsule',
+  'Atelier Reserve',
+  'Bespoke Study',
+];
+
+/**
+ * Generates an additional batch of unique Fine & Imitation creations dynamically
+ * so the storefront supports genuinely unlimited browsing on demand.
+ */
+export function generateUnlimitedBatch(batchNumber: number, count = 8): Product[] {
+  const seedPool = BASE_PRODUCTS;
+  const generated: Product[] = [];
+  for (let i = 0; i < count; i += 1) {
+    const idx = (batchNumber * count + i) % seedPool.length;
+    const base = seedPool[idx];
+    const adj = ENDLESS_ADJECTIVES[(batchNumber * 3 + i) % ENDLESS_ADJECTIVES.length];
+    const fin = ENDLESS_FINISHES[(batchNumber + i) % ENDLESS_FINISHES.length];
+    const isImitation = (batchNumber + i) % 2 === 0;
+    const baseCore = base.name.split(' ').slice(1).join(' ') || base.name;
+    const newPrice = isImitation
+      ? Math.max(22, Math.min(185, Math.round(34 + ((batchNumber * 17 + i * 19) % 130))))
+      : Math.max(950, Math.round(base.priceUSD * (0.9 + ((i % 4) * 0.08))));
+    const origPrice = Math.round(newPrice * (isImitation ? 1.38 : 1.14));
+
+    generated.push({
+      ...base,
+      id: `vault-${batchNumber}-${i}-${base.id}`,
+      sku: `AR-${isImitation ? 'IM' : 'FN'}-${String(batchNumber).padStart(2, '0')}${i + 1}`,
+      name: `${adj} ${baseCore} ${batchNumber}.${i + 1}`,
+      subtitle: `${isImitation ? 'Imitation Real-Look' : 'Fine Atelier'} · ${fin}`,
+      collection: isImitation ? 'Imitation Vault' : 'Endless Maison Vault',
+      edition: isImitation ? 'imitation' : 'fine',
+      inspiredById: isImitation ? base.inspiredById ?? base.id : undefined,
+      priceUSD: newPrice,
+      originalPriceUSD: origPrice,
+      discountPercent: Math.round(((origPrice - newPrice) / origPrice) * 100),
+      purity: isImitation ? '1-Gram Gold / AAA CZ Plate' : base.purity,
+      tag: isImitation ? 'Imitation · Endless' : 'Vault Reserve',
+      isNewArrival: true,
+      popularity: 80 + ((batchNumber + i) % 18),
+      createdAt: new Date().toISOString().slice(0, 10),
+    });
+  }
+  return generated;
+}
 
 export const PRICE_CEILING_USD = 26000;
